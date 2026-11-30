@@ -15,7 +15,7 @@ const positions = [
   [1, 28, 12, 24], [15, 26, 10, 18], [76, 26, 10, 18], [88, 27, 11, 24],
   [2, 55, 11, 19], [15, 47, 10, 23], [76, 47, 10, 23], [88, 54, 11, 21],
   [1, 77, 12, 20], [15, 73, 10, 24], [27, 70, 14, 25], [43, 73, 14, 23], [59, 70, 15, 26], [76, 73, 10, 24], [88, 78, 11, 20],
-  [27, 25, 14, 7], [43, 25, 14, 7], [59, 25, 15, 7],
+  [27, 24, 14, 6], [43, 24, 14, 6], [59, 24, 15, 6],
 ];
 
 export function GalleryExperience({ images }: { images: GalleryImage[] }) {
@@ -71,7 +71,6 @@ export function GalleryExperience({ images }: { images: GalleryImage[] }) {
         <div className="factory-collage">
           <figure className="factory-collage-centre">
             <button type="button" className="factory-photo-open" aria-label={`View image: ${factoryImage.alt}`} aria-haspopup="dialog" onClick={() => setSelected(0)}><img src={factoryImage.src} alt={factoryImage.alt} width="1672" height="941" fetchPriority="high" /></button>
-            <figcaption><span>WHERE EVERY UNIFORM BEGINS</span><strong>Honesty Uniforms, Hubballi</strong></figcaption>
           </figure>
           {images.map((image, i) => {
             const [x, y, w, h] = positions[i % positions.length];

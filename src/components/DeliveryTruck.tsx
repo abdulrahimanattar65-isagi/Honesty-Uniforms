@@ -16,11 +16,13 @@ export function DeliveryTruck() {
     const brand = element.querySelector<HTMLElement>('.delivery-center-logo img')!;
     let stopTimer: ReturnType<typeof setTimeout>;
     const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add({ motion: '(prefers-reduced-motion: no-preference)', mobile: '(max-width: 599px)' }, context => {
+      if (!context.conditions?.motion) return;
+      const mobile = context.conditions.mobile;
       gsap.set(brand, { clipPath: 'inset(0 100% 0 0)' });
       let previousX = 0;
       const journey = gsap.fromTo(truck, { x: 0 }, {
-        x: () => Math.max(0, window.matchMedia('(max-width: 599px)').matches
+        x: () => Math.max(0, mobile
           ? element.clientWidth + 24
           : element.clientWidth - truck.offsetWidth * .12),
         ease: 'none',
@@ -28,14 +30,8 @@ export function DeliveryTruck() {
           trigger: element,
           // Wait until the entire truck is visible before starting the drive.
           start: 'clamp(bottom 88%)',
-          end: self => {
-            if (window.matchMedia('(max-width: 599px)').matches) {
-              // Spread the mobile drive over the full remaining footer scroll.
-              return Math.max(self.start + 1, ScrollTrigger.maxScroll(window));
-            }
-            return Math.max(self.start + 1, Math.min(self.start + Math.min(420, window.innerHeight * .5), ScrollTrigger.maxScroll(window)));
-          },
-          scrub: window.matchMedia('(max-width: 599px)').matches ? 1.2 : .85,
+          end: self => Math.max(self.start + 1, ScrollTrigger.maxScroll(window)),
+          scrub: mobile ? 1.2 : .85,
           invalidateOnRefresh: true,
         },
         onUpdate: () => {
@@ -56,7 +52,9 @@ export function DeliveryTruck() {
           previousX = x;
         },
       });
-      return () => { journey.scrollTrigger?.kill(); journey.kill(); clearTimeout(stopTimer); delete element.dataset.moving; };
+      // Recalculate after page-level pinned animations and route scroll resets settle.
+      const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => { cancelAnimationFrame(refreshFrame); journey.scrollTrigger?.kill(); journey.kill(); clearTimeout(stopTimer); delete element.dataset.moving; };
     });
     return () => { media.revert(); clearTimeout(stopTimer); };
   }, [pathname]);
