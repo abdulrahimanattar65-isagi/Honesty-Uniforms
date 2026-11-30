@@ -1,0 +1,16 @@
+﻿from pathlib import Path
+p=Path('src/data/content.ts');s=p.read_text(encoding='utf-8');pairs=[('#a5450b','#30203f'),('#eb7b0c','#776a94'),('#893206','#111c2c'),('#dc6a0c','#50667c'),('#5d183c','#0c2823'),('#a53560','#32756b'),('#75424b','#2b2438'),('#b2757e','#716980'),('#171d2b','#111927'),('#3c4c69','#566b8d'),('#686b72','#101b22'),('#a9afb4','#40555f'),('#222320','#0d2826'),('#4b5145','#41877a')]
+for a,b in pairs:s=s.replace(a,b)
+p.write_text(s,encoding='utf-8')
+p=Path('src/components/VideoHero.tsx');s=p.read_text(encoding='utf-8');s=s.replace('nextIndex = (active + 1) % categories.length;', 'nextIndex = (active + 1) % categories.length, prevIndex = (active + categories.length - 1) % categories.length;')
+a=s.index('      <div className="copy">');b=s.index('      <div className="product-stage"',a)
+s=s[:a]+'''      <div className="copy"><p className="eyebrow">{content.hero.label}</p><h1 className="hero-title" id="hero-title">{content.hero.heading}</h1><h2 className="quote" aria-live="polite">{category.name}</h2><p className="description">{content.hero.tagline}</p><Link className="primary-button" to={`/products/${category.slug}`}>{content.introduction.button}<ChevronRight size={12} /></Link><div className="product-variants" role="group" aria-label="Uniform collections">{categories.map((item, i) => <button key={item.hero} className="product-variant" aria-label={`${item.name} ${i + 1}`} aria-pressed={active === i} title={item.name} onClick={() => { setPlaying(false); choose(i); }}><span style={{ backgroundColor: ['#f1d04a', '#35414f', '#833c80', '#efb3ca', '#26376a', '#777b83', '#9dd8d8'][i] }} /></button>)}</div></div>
+'''+s[b:]
+s=s.replace('y: 24, scale: .9','y: 24, scale: .9, rotateY: -14').replace('animate={{ opacity: 1, y: 0, scale: 1 }}','animate={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}')
+a=s.index('      <div className="selection">');b=s.index('    </div>\n  </section>',a)
+s=s[:a]+'''      <button className="floating-preview floating-preview-top" aria-label={`Previous collection: ${categories[prevIndex].name}`} onClick={() => choose(prevIndex)}><img src={encodeURI(categories[prevIndex].hero)} width="1024" height="1536" alt="" loading="lazy" /></button>
+      <button className="floating-preview floating-preview-bottom" aria-label={`Next collection: ${categories[nextIndex].name}`} onClick={() => choose(nextIndex)}><img src={encodeURI(categories[nextIndex].hero)} width="1024" height="1536" alt="" loading="lazy" /></button>
+      <footer className="showcase-footer"><div className="playback"><div className="arrows"><button className="arrow" aria-label="Previous collection" onClick={() => choose(active - 1)}><ArrowLeft /></button><button className="arrow" aria-label="Next collection" onClick={() => choose(active + 1)}><ArrowRight /></button></div><button className="pause" aria-label="Autoplay" aria-pressed={playing} onClick={() => setPlaying(v => !v)}>{playing ? <Pause size={10} fill="currentColor" /> : <Play size={10} fill="currentColor" />}</button><span>{String(active + 1).padStart(2, '0')} / {String(categories.length).padStart(2, '0')}</span></div><p className="tagline"><a href="https://www.honestyuniforms.com/">{content.hero.website}</a></p></footer>
+'''+s[b:]
+s=s.replace('ArrowRight, ArrowUpRight, ChevronRight','ArrowRight, ChevronRight')
+p.write_text(s,encoding='utf-8')

@@ -1,0 +1,6 @@
+.needle-cursor{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:2147483646;pointer-events:none!important;overflow:visible;opacity:0;contain:strict}
+@media(hover:hover) and (pointer:fine){.needle-cursor{display:block}.needle-cursor.is-visible{opacity:1}html.needle-cursor-active,html.needle-cursor-active *{cursor:none!important}}
+.needle-cursor-thread-outline{fill:none;stroke:var(--orange);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+.needle-cursor-body{fill:#e5e8f1;stroke:var(--navy);stroke-width:.85;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #ffffffb3)}
+.needle-cursor-shine{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round}
+.needle-cursor-eye{fill:var(--navy);stroke:#fff;stroke-width:.45}

@@ -1,0 +1,19 @@
+.product-image-marquee{--marquee-gap:16px;width:100%;min-width:0}
+.product-marquee-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;font:500 11px/1.5 var(--heading);color:var(--body)}
+.product-marquee-toolbar button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;color:var(--navy)}
+.product-marquee-lane{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding-block:5px;margin-bottom:6px}
+.product-marquee-lane::-webkit-scrollbar{display:none}
+.product-marquee-lane:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.product-marquee-track{display:flex;width:max-content;animation:product-images-slide var(--marquee-duration,40s) linear infinite;animation-play-state:paused}
+.product-marquee-group{display:flex;gap:var(--marquee-gap);padding-right:var(--marquee-gap);flex:none}
+.product-marquee-image{flex:0 0 clamp(160px,18vw,260px);width:clamp(160px,18vw,260px);aspect-ratio:4/5;margin:0;padding:12px;background:var(--off-white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.product-marquee-image img{display:block;width:100%;height:100%;object-fit:contain}
+.product-marquee-lane:nth-of-type(3) .product-marquee-track{animation-direction:reverse}
+.product-image-marquee[data-running=true] .product-marquee-track{animation-play-state:running}
+.product-marquee-lane:focus-within .product-marquee-track,.product-marquee-lane:active .product-marquee-track{animation-play-state:paused}
+@media(hover:hover){.product-image-marquee:hover .product-marquee-track{animation-play-state:paused}}
+@keyframes product-images-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:599px){.product-image-marquee{--marquee-gap:12px}.product-marquee-image{flex-basis:150px;width:150px;padding:8px;border-radius:10px}.product-marquee-toolbar{font-size:10px;margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.product-marquee-track{animation:none;transform:none}.product-marquee-group[aria-hidden=true],.product-marquee-image[aria-hidden=true],.product-marquee-toolbar{display:none}}
+
+.category-enquiry{margin-top:28px}

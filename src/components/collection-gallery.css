@@ -1,0 +1,39 @@
+.collection-gallery{background:#f5f0e6;color:#211a65;position:relative}
+.collection-gallery-stage{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip}
+.collection-gallery-topline,.collection-gallery-bottomline{position:absolute;inset:132px 6% auto;display:flex;align-items:center;justify-content:space-between;gap:24px;font:500 10px/1.5 var(--heading);letter-spacing:.12em;color:#29234cbf}
+.collection-gallery-heading{position:absolute;inset:50% 0 auto;transform:translateY(-50%);text-align:center;font:500 clamp(64px,8.5vw,146px)/1.05 var(--heading);letter-spacing:-.065em;color:#211a65;pointer-events:none;white-space:nowrap}
+.collection-gallery-heading em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.collection-gallery-viewport{position:relative;width:100%;padding-block:62px;z-index:1}
+.collection-gallery-track{position:relative;display:flex;align-items:center;gap:clamp(36px,5vw,88px);width:max-content;padding-inline:78vw 22vw;will-change:transform}
+.collection-gallery-card{position:relative;display:flex;flex-direction:column;flex:none;width:clamp(270px,25vw,390px);height:clamp(340px,52svh,500px);border-radius:12px;overflow:hidden;color:#211a65;box-shadow:0 24px 64px #08051b55;transform-origin:50% 65%;text-decoration:none}
+.collection-gallery-card-top{position:absolute;inset:18px 18px auto;z-index:1;display:flex;justify-content:space-between;align-items:center;font:600 9px/1.5 var(--heading);letter-spacing:.08em}
+.collection-gallery-card-top span{background:#ffffffb8;padding:5px 7px;border-radius:3px}
+.collection-gallery-photo{flex:1;min-height:0;padding:38px 12px 0;overflow:hidden}
+.collection-gallery-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:transform .6s var(--ease)}
+.collection-gallery-caption{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:18px 22px 22px;background:linear-gradient(transparent,#ffffff30)}
+.collection-gallery-caption h3{font:600 clamp(17px,1.4vw,22px)/1.25 var(--heading);letter-spacing:-.035em;color:#211a65}
+.collection-gallery-caption p{font:400 11px/1.65 var(--heading);margin-top:7px;max-width:235px;color:#29234cbf}
+.collection-gallery-arrow{display:grid;place-items:center;flex:none;background:#fff;border-radius:4px;width:32px;height:32px;transition:background .25s,color .25s}
+.collection-gallery-card:hover .collection-gallery-photo img{transform:scale(1.04)}
+.collection-gallery-card:hover .collection-gallery-arrow{background:#211a65;color:#fff}
+.collection-gallery-card:focus-visible{outline:3px solid #ffad4d;outline-offset:7px}
+.collection-gallery-bottomline{top:auto;bottom:36px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.collection-gallery-hint{display:flex;align-items:center;gap:14px}
+.collection-gallery-mobile-hint{display:none}
+.collection-gallery-progress{width:clamp(100px,20vw,280px);height:2px;background:#211a6524;overflow:hidden}
+.collection-gallery-progress-fill{display:block;width:100%;height:100%;background:#ff9a28;transform-origin:left;transform:scaleX(0)}
+@media(max-height:650px) and (min-width:900px){.collection-gallery-topline{top:100px}.collection-gallery-card{height:58svh;min-height:280px}.collection-gallery-caption{padding:12px 18px}.collection-gallery-caption p{display:none}.collection-gallery-bottomline{bottom:20px}}
+@media(max-width:899px),(prefers-reduced-motion:reduce){
+  .collection-gallery-stage{min-height:0;padding-block:70px 35px}
+  .collection-gallery-topline{position:static;margin-inline:6%;font-size:9px}
+  .collection-gallery-heading{position:static;transform:none;text-align:left;white-space:normal;margin:28px 6% 12px;font-size:clamp(40px,7vw,72px)}
+  .collection-gallery-viewport{overflow-x:auto;padding-block:20px 26px;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;scrollbar-width:thin;scrollbar-color:#9385c0 #ffffff12;overscroll-behavior-x:contain}
+  .collection-gallery-track{padding-inline:6vw;gap:24px;will-change:auto}
+  .collection-gallery-card{width:clamp(260px,68vw,360px);height:420px;scroll-snap-align:start}
+  .collection-gallery-bottomline{position:static;margin:24px 6% 0}
+  .collection-gallery-progress,.collection-gallery-bottomline>span:last-child{display:none}
+  .collection-gallery-hint{font-size:0;gap:0}
+  .collection-gallery-hint>svg{display:none}
+  .collection-gallery-mobile-hint{display:flex;gap:12px;align-items:center;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.collection-gallery-photo img,.collection-gallery-arrow{transition:none}}
