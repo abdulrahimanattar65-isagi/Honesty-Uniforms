@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLocation } from 'react-router-dom';
+import { Scissors, Shirt, PackageCheck, Ruler, Sparkles } from 'lucide-react';
 import { logo } from '../data/content';
 import './delivery-truck.css';
 
@@ -58,7 +59,16 @@ export function DeliveryTruck() {
     });
     return () => { media.revert(); clearTimeout(stopTimer); };
   }, [pathname]);
-  return <div className="delivery-road" ref={road} aria-hidden="true">
+  return <div className="delivery-scene" aria-hidden="true">
+    <div className="delivery-illustrations">
+      <svg className="delivery-stitch" viewBox="0 0 1000 60" fill="none" preserveAspectRatio="none"><path d="M0 32C90 8 150 56 250 30S410 8 500 30S650 54 750 30S910 8 1000 32" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 7" /></svg>
+      <Scissors className="delivery-doodle delivery-doodle-scissors" strokeWidth={1.2} />
+      <Ruler className="delivery-doodle delivery-doodle-ruler" strokeWidth={1.2} />
+      <Shirt className="delivery-doodle delivery-doodle-shirt" strokeWidth={1.2} />
+      <Sparkles className="delivery-doodle delivery-doodle-sparkles" strokeWidth={1.2} />
+      <PackageCheck className="delivery-doodle delivery-doodle-package" strokeWidth={1.2} />
+    </div>
+    <div className="delivery-road" ref={road}>
     <div className="delivery-center-logo"><img src={logo} alt="" width="2045" height="769" /></div>
     <div className="delivery-truck">
       <div className="delivery-smoke">{Array.from({ length: 6 }, (_, i) => <span key={i} style={{ animationDelay: `${i * -.23}s` }} />)}</div>
@@ -68,6 +78,7 @@ export function DeliveryTruck() {
       <div className="delivery-wheel delivery-wheel-front" />
       <div className="delivery-wheel delivery-wheel-middle" />
       <div className="delivery-wheel delivery-wheel-rear" />
+    </div>
     </div>
   </div>;
 }

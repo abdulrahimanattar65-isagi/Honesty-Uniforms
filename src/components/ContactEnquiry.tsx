@@ -49,6 +49,7 @@ export function ContactEnquiry({ editorial = false }: { editorial?: boolean }) {
           <div><h3>Email</h3><a href={`mailto:${c.email}`}>{c.email}</a></div>
         </div>
       </div></div>
+      <img className="contact-corner-image" src="/assets/images/contact-folded-polo-shirts-sewing-accessories.png" alt="Folded polo shirts with thread spools, pins and measuring tape" width="1748" height="900" loading="lazy" />
     </div>
     <div className="contact-form-wrap">
       <div className="contact-form-title"><h2 id="enquiry-form-heading">Get In Touch</h2><span aria-hidden="true" /><p>Tell us a little about your uniform requirements.<br />We would love to help you find the perfect fit for your team.</p></div>

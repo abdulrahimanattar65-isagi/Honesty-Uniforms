@@ -10,6 +10,33 @@ export function LatestNews() {
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
   useLayoutEffect(() => {
+    const slider = track.current;
+    if (!slider) return;
+    const media = window.matchMedia('(min-width: 700px)');
+    const reserveExpandedHeight = () => {
+      if (!media.matches) {
+        slider.style.removeProperty('--news-expanded-height');
+        return;
+      }
+      const fullHeight = Math.max(0, ...cards.current.map(card => {
+        const expansion = card?.querySelector<HTMLElement>('.news-story-expansion');
+        const copy = expansion?.firstElementChild;
+        if (!card || !expansion || !copy) return 0;
+        return card.getBoundingClientRect().height - expansion.getBoundingClientRect().height + copy.scrollHeight;
+      }));
+      const style = getComputedStyle(slider);
+      slider.style.setProperty('--news-expanded-height', `${Math.ceil(fullHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)) + 1}px`);
+    };
+    // Watch content sizes, not the animated card height, to keep the truck's
+    // scroll position stable throughout the drop-down transition.
+    const observer = new ResizeObserver(reserveExpandedHeight);
+    observer.observe(slider);
+    cards.current.forEach(card => card?.querySelectorAll('.news-story-photo, .news-story-caption, .news-story-expansion p, .news-story-read').forEach(element => observer.observe(element)));
+    reserveExpandedHeight();
+    media.addEventListener('change', reserveExpandedHeight);
+    return () => { observer.disconnect(); media.removeEventListener('change', reserveExpandedHeight); };
+  }, [c.items.length]);
+  useLayoutEffect(() => {
     const media = window.matchMedia('(max-width: 699px)');
     let frame = 0;
     const centerInitialCard = () => {

@@ -39,31 +39,31 @@ export const content = {
     { question: 'Q5. Can you customize uniforms based on our requirements?', answer: 'Yes, we offer complete customization including design, color, fabric, and logo branding.' },
   ] },
   blogs: { label: 'INSIGHTS & UPDATES', heading: 'Latest News', button: 'View All', category: 'BUSINESS', read: 'READ MORE', items: [
-    { title: 'Best Uniform Manufacturer in Hubli, Wins Karnataka FKCCI Export Excellence Silver Award – Honesty Uniforms', excerpt: 'Honesty Uniforms Pvt. Ltd., one of the trusted uniform manufacturers in Hubli, Karnataka, has achieved another proud milestone by receiving the Export...', image: '/assets/images/blogs/1.webp', url: 'https://www.honestyuniforms.com/blog/best-uniform-manufacturer-in-hubli-wins-karnataka-fkcci-export-excellence-silver-award--honesty-uniforms' },
-    { title: 'Uniform Manufacturers in Hubli: Customized Uniform Solutions by Honesty Uniforms', excerpt: 'When institutions and businesses look for reliable uniform manufacturers in Hubli, quality, comfort, customization, and timely delivery are some of th...', image: '/assets/images/blogs/2.webp', url: 'https://www.honestyuniforms.com/blog/uniform-manufacturers-in-hubli-customized-uniform-solutions-by-honesty-uniforms' },
-    { title: 'Uniform Suppliers in Hubli: Honesty Uniforms’ Mission, Vision and Product Range', excerpt: 'Top Uniform Manufacturers in Hubli – Best Uniform Makers such as Honesty Uniforms Pvt. Ltd. deliver durable, comfortable and customized uniforms for e...', image: '/assets/images/blogs/3.webp', url: 'https://www.honestyuniforms.com/blog/uniform-suppliers-in-hubli-honesty-uniforms-mission-vision-and-product-range' },
+    { title: 'Best Uniform Manufacturer in Hubli, Wins Karnataka FKCCI Export Excellence Silver Award – Honesty Uniforms', excerpt: 'Honesty Uniforms Pvt. Ltd., one of the trusted uniform manufacturers in Hubli, Karnataka, has achieved another proud milestone by receiving the Export...', image: '/assets/images/blogs-1.webp', url: 'https://www.honestyuniforms.com/blog/best-uniform-manufacturer-in-hubli-wins-karnataka-fkcci-export-excellence-silver-award--honesty-uniforms' },
+    { title: 'Uniform Manufacturers in Hubli: Customized Uniform Solutions by Honesty Uniforms', excerpt: 'When institutions and businesses look for reliable uniform manufacturers in Hubli, quality, comfort, customization, and timely delivery are some of th...', image: '/assets/images/blogs-2.webp', url: 'https://www.honestyuniforms.com/blog/uniform-manufacturers-in-hubli-customized-uniform-solutions-by-honesty-uniforms' },
+    { title: 'Uniform Suppliers in Hubli: Honesty Uniforms’ Mission, Vision and Product Range', excerpt: 'Top Uniform Manufacturers in Hubli – Best Uniform Makers such as Honesty Uniforms Pvt. Ltd. deliver durable, comfortable and customized uniforms for e...', image: '/assets/images/blogs-3.webp', url: 'https://www.honestyuniforms.com/blog/uniform-suppliers-in-hubli-honesty-uniforms-mission-vision-and-product-range' },
   ] },
   footer: { quick: 'Quick Links', products: 'Products', contact: 'Contact Us', copyright: 'Honesty Uniforms © 2026', credit: 'Powered by', designer: 'Spitel Pvt.Ltd', designerUrl: 'https://spitel.com/' },
 } as const;
 
 export const categories = [
-  { name: 'School Uniforms', slug: 'school-uniforms', image: '/assets/images/collection/supplied/school-uniforms.png', hero: '/assets/images/hero/3.jpg' },
-  { name: 'College Uniforms', slug: 'college-uniforms', image: '/assets/images/collection/supplied/professional-duo.png', hero: '/assets/images/collection/clg uniforms.webp' },
-  { name: 'Hospital Uniforms', slug: 'hospital-uniforms', image: '/assets/images/collection/supplied/hospital.png', hero: '/assets/images/hero/5.jpg' },
-  { name: 'Corporate Uniforms', slug: 'corporate-uniforms', image: '/assets/images/collection/supplied/corporate.png', hero: '/assets/images/hero/1.jpg' },
-  { name: 'Hotel & Restaurant Uniforms', slug: 'hotel-restaurant-uniforms', image: '/assets/images/collection/supplied/chef.png', hero: '/assets/images/collection/hotel and restaurant uniforms.webp' },
-  { name: 'Industrial Uniforms', slug: 'industrial-uniforms', image: '/assets/images/collection/supplied/construction.png', hero: '/assets/images/hero/7.jpg' },
-  { name: 'Customized Promotional T-shirts', slug: 'promotional-tshirts', image: '/assets/images/collection/supplied/sports-duo-2.png', hero: '/assets/images/hero/4.jpg' },
-  { name: 'Security Uniforms', slug: 'security-uniforms', image: '/assets/images/collection/supplied/security-guard-duo.png', hero: '/assets/images/hero/2.jpg' },
+  { name: 'School Uniforms', slug: 'school-uniforms', image: '/assets/images/collection-supplied-school-uniforms.png', hero: '/assets/images/school-school-uniforms-6.png' },
+  { name: 'College Uniforms', slug: 'college-uniforms', image: '/assets/images/collection-supplied-professional-duo.png', hero: '/assets/images/college-grey-yellow-uniforms.png' },
+  { name: 'Hospital Uniforms', slug: 'hospital-uniforms', image: '/assets/images/collection-supplied-hospital.png', hero: '/assets/images/hospital-hospital-uniforms-12.png' },
+  { name: 'Corporate Uniforms', slug: 'corporate-uniforms', image: '/assets/images/collection-supplied-corporate.png', hero: '/assets/images/corporate-corporate-1.png' },
+  { name: 'Hotel & Restaurant Uniforms', slug: 'hotel-restaurant-uniforms', image: '/assets/images/collection-supplied-chef.png', hero: '/assets/images/hotel-hotel-1.png' },
+  { name: 'Industrial Uniforms', slug: 'industrial-uniforms', image: '/assets/images/collection-supplied-construction.png', hero: '/assets/images/industrial-industrial-1.png' },
+  { name: 'Customized Promotional T-shirts', slug: 'promotional-tshirts', image: '/assets/images/collection-supplied-sports-duo-2.png', hero: '/assets/images/promotional-promotional-1.png' },
+  { name: 'Security Uniforms', slug: 'security-uniforms', image: '/assets/images/collection-supplied-security-guard-duo.png', hero: '/assets/images/security-security-1.png' },
 ] as const;
 export const heroProducts = [
-  { ...categories[6], hero: '/assets/images/hero/1.png', scene: '#30203f', glow: '#776a94' },
-  { ...categories[5], hero: '/assets/images/hero/3.png', scene: '#111c2c', glow: '#50667c' },
-  { ...categories[2], hero: '/assets/images/hero/2.png', scene: '#0c2823', glow: '#32756b' },
-  { ...categories[3], hero: '/assets/images/hero/4.png', scene: '#2b2438', glow: '#716980' },
-  { ...categories[0], hero: '/assets/images/hero/5.png', scene: '#111927', glow: '#566b8d' },
-  { ...categories[7], hero: '/assets/images/hero/6.png', scene: '#101b22', glow: '#40555f' },
-  { ...categories[3], hero: '/assets/images/hero/7.png', scene: '#0d2826', glow: '#41877a' },
+  { ...categories[6], hero: '/assets/images/hero-1.png', scene: '#30203f', glow: '#776a94' },
+  { ...categories[5], hero: '/assets/images/hero-3.png', scene: '#111c2c', glow: '#50667c' },
+  { ...categories[2], hero: '/assets/images/hero-2.png', scene: '#0c2823', glow: '#32756b' },
+  { ...categories[3], hero: '/assets/images/hero-4.png', scene: '#2b2438', glow: '#716980' },
+  { ...categories[0], hero: '/assets/images/hero-5.png', scene: '#111927', glow: '#566b8d' },
+  { ...categories[7], hero: '/assets/images/hero-6.png', scene: '#101b22', glow: '#40555f' },
+  { ...categories[3], hero: '/assets/images/hero-7.png', scene: '#0d2826', glow: '#41877a' },
 ] as const;
 export const navLinks = [{ label: 'Home', to: '/' }, { label: 'About', to: '/about' }, { label: 'Products', to: '/products' }, { label: 'Gallery', to: '/gallery' }, { label: 'FAQs', to: '/faqs' }, { label: 'Contact Us', to: '/contact' }] as const;
 export const logo = '/assets/images/logo.png?v=9d48e314';

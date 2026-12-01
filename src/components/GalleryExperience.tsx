@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import './gallery-experience.css';
 
 type GalleryImage = { src: string; alt: string };
-const factoryImage: GalleryImage = { src: '/assets/images/gallery/factory-exterior.png', alt: 'Honesty Uniforms factory exterior in Hubballi' };
+const factoryImage: GalleryImage = { src: '/assets/images/gallery-factory-exterior.png', alt: 'Honesty Uniforms factory exterior in Hubballi' };
 
 // Percentage coordinates keep the collage centred at every desktop size.
 const positions = [

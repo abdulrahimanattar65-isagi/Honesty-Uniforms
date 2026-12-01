@@ -13,6 +13,7 @@ import { categories, content, mapEmbed, mapLink, navLinks } from '../data/conten
 import MarqueeCards from './MarqueeCards.jsx';
 import { HomeAbout } from './HomeAbout';
 import { AboutCopy } from './AboutCopy';
+export { MissionVisionSection } from './MissionVision';
 
 export function TextLink({ to, children, light = false }: { to: string; children: React.ReactNode; light?: boolean }) {
   return <Link className={`text-link ${light ? 'text-link-light' : ''}`} to={to}><span>{children}</span><ArrowUpRight size={19} aria-hidden="true" /></Link>;
@@ -23,10 +24,7 @@ export function SectionHeading({ label, title, children }: { label: string; titl
 export function CompanyIntroduction({ showViewMore = true, homeLayout = false }: { showViewMore?: boolean; homeLayout?: boolean }) {
   const c = content.introduction;
   if (homeLayout) return <HomeAbout />;
-  return <section className="company-section company-stacked section-space" aria-labelledby="about-us-heading"><div className="company-photo" data-mask="bottom"><img src="/assets/images/about%20us/2.png" alt="Honesty Uniforms manufacturing facility" width="941" height="1060" loading="lazy" /></div><div className="company-copy page-width"><h2 id="about-us-heading" className="about-us-heading" data-reveal>About us</h2><p className="eyebrow" data-reveal>{c.label}</p><h2 id="company-heading" data-reveal>{c.heading}</h2><div className="company-story"><AboutCopy /></div>{showViewMore && <div data-reveal><TextLink to="/about">{c.button}</TextLink></div>}</div></section>;
-}
-export function MissionVisionSection() {
-  return <section className="mission-vision-section section-space" aria-label="Mission and Vision"><div className="page-width mission-vision-grid">{content.missionVision.map((item, i) => <article key={item.title} aria-labelledby={`company-${item.title.toLowerCase()}`} data-reveal={i === 0 ? 'left' : 'right'}><h2 id={`company-${item.title.toLowerCase()}`}>{item.title}</h2><p className="body-copy">{item.text}</p></article>)}</div></section>;
+  return <section className="company-section company-stacked section-space" aria-labelledby="about-us-heading"><div className="company-photo" data-mask="bottom"><img src="/assets/images/about-us-factory-exterior.png" alt="Honesty Uniforms manufacturing facility" width="941" height="1060" loading="lazy" /></div><div className="company-copy page-width"><h2 id="about-us-heading" className="about-us-heading" data-reveal>About us</h2><p className="eyebrow" data-reveal>{c.label}</p><h2 id="company-heading" data-reveal>{c.heading}</h2><div className="company-story"><AboutCopy /></div>{showViewMore && <div data-reveal><TextLink to="/about">{c.button}</TextLink></div>}</div></section>;
 }
 export function StatisticsSection() {
   const root = useRef<HTMLDivElement>(null);
@@ -46,7 +44,7 @@ export function StatisticsSection() {
 }
 export function CollectionBanner() {
   const c = content.banner;
-  return <section className="collection-banner"><div className="banner-image"><img src="/assets/images/about%20us/3.jpg" width="1600" height="923" loading="lazy" alt="Honesty Uniforms" data-parallax /></div><div className="banner-overlay" /><div className="banner-copy page-width"><h2 data-reveal>{c.heading}</h2><p data-reveal>{c.description}</p><div data-reveal><TextLink to="/gallery" light>{c.button}</TextLink></div></div></section>;
+  return <section className="collection-banner"><div className="banner-image"><img src="/assets/images/values-factory-floor.png" width="1600" height="923" loading="lazy" alt="Honesty Uniforms" data-parallax /></div><div className="banner-overlay" /><div className="banner-copy page-width"><h2 data-reveal>{c.heading}</h2><p data-reveal>{c.description}</p><div data-reveal><TextLink to="/gallery" light>{c.button}</TextLink></div></div></section>;
 }
 export function CollectionsShowcase({ showHeading = true }: { showHeading?: boolean }) {
   return <MarqueeCards showHeading={showHeading} />;
@@ -60,7 +58,7 @@ export function PromotionalSection() {
         <p>In every <em>uniform</em> we create.</p>
         <Link className="button button-orange" to="/contact">{c.button}<ArrowUpRight size={18} aria-hidden="true" /></Link>
       </div>
-      <img src="/assets/images/attention-team.png" width="1774" height="887" alt="Students and professionals standing in a straight lineup in industrial, security, hospitality, school, healthcare and corporate uniforms" loading="lazy" />
+      <img src="/assets/images/many-professions-one-team.png" width="1909" height="824" alt="Students and professionals standing in a straight lineup in industrial, security, hospitality, school, healthcare and corporate uniforms" loading="lazy" />
     </div>
   </section>;
 }
@@ -97,16 +95,26 @@ export function ValuesSection() {
     });
     return () => media.revert();
   }, []);
-  const photos = ['/assets/images/values/premium-quality.png', '/assets/images/values/on-time-delivery.png', '/assets/images/values/customized-solutions.png'];
-  return <section ref={root} className="values-scroll-section section-space" aria-labelledby="values-scroll-heading"><div className="page-width"><div className="values-scroll-heading"><div><p className="eyebrow">{content.values.label}</p><h2 id="values-scroll-heading">{content.values.heading}</h2></div><Link className="button button-orange" to="/products">Explore collections<ArrowUpRight size={16} aria-hidden="true" /></Link></div><div className="values-flip-scene" onFocusCapture={() => { sequence.current?.progress(1); if (root.current) { gsap.set(root.current.querySelectorAll('.values-flip-front'), { rotationY: 90 }); gsap.set(root.current.querySelectorAll('.values-flip-back'), { rotationX: 0, rotationY: 0, rotation: 0, visibility: 'visible' }); } }}>{content.values.titles.map((title, i) => <div className="values-flip-slot" key={title}><div className="values-flip-panel"><div className="values-flip-front" style={{ backgroundPosition: `${i * 50}% center` }} aria-hidden="true" /><article className="values-flip-back"><span className="values-row-index">( Value {String(i + 1).padStart(2, '0')} )</span><img src={photos[i]} alt={title} width="1774" height="887" loading="lazy" /><h3>{title}</h3><div className="values-row-copy"><p>{valueDescriptions[i]}</p><Link to="/contact">Learn more<span className="sr-only"> about {title}</span></Link></div><Link className="values-row-plus" to="/contact" aria-label={`Enquire about ${title}`}><Plus size={20} strokeWidth={1.2} /></Link></article></div></div>)}</div></div></section>;
+  const photos = ['/assets/images/values-premium-quality.png', '/assets/images/values-on-time-delivery.png', '/assets/images/values-customized-solutions.png'];
+  const mobilePhotos = ['/assets/images/values-premium-quality-badge-mobile.png', '/assets/images/values-on-time-delivery-mobile.png', '/assets/images/values-customized-solutions-mobile.png'];
+  return <section ref={root} className="values-scroll-section section-space" aria-labelledby="values-scroll-heading"><div className="page-width"><div className="values-scroll-heading"><div><p className="eyebrow">{content.values.label}</p><h2 id="values-scroll-heading">{content.values.heading}</h2></div></div><div className="values-flip-scene" onFocusCapture={() => { sequence.current?.progress(1); if (root.current) { gsap.set(root.current.querySelectorAll('.values-flip-front'), { rotationY: 90 }); gsap.set(root.current.querySelectorAll('.values-flip-back'), { rotationX: 0, rotationY: 0, rotation: 0, visibility: 'visible' }); } }}>{content.values.titles.map((title, i) => <div className="values-flip-slot" key={title}><div className="values-flip-panel"><div className="values-flip-front" style={{ backgroundPosition: `${i * 50}% center` }} aria-hidden="true" /><article className="values-flip-back"><span className="values-row-index">( Value {String(i + 1).padStart(2, '0')} )</span><picture><source media="(max-width: 699px)" srcSet={mobilePhotos[i]} width="1254" height="1254" /><img src={photos[i]} alt={title} width="1774" height="887" loading="lazy" decoding="async" /></picture><h3>{title}</h3><div className="values-row-copy"><p>{valueDescriptions[i]}</p></div><Link className="values-row-plus" to="/contact" aria-label={`Enquire about ${title}`}><Plus size={20} strokeWidth={1.2} /></Link></article></div></div>)}</div></div></section>;
 }
 export function ManufacturingJourney() {
   const c = content.manufacturing;
-  return <section className="manufacturing-section section-space"><div className="page-width manufacturing-grid"><div className="manufacturing-media image-reveal" data-mask><img src="/assets/images/about%20us/3.jpg" width="1600" height="923" alt="Honesty Uniforms" loading="lazy" data-parallax /></div><div className="manufacturing-copy"><p className="eyebrow" data-reveal>{c.label}</p><h2 data-reveal>{c.heading}</h2><p className="body-copy" data-reveal>{c.paragraph}</p></div></div></section>;
+  return <section className="manufacturing-section section-space"><div className="page-width manufacturing-grid"><div className="manufacturing-media image-reveal" data-mask><img src="/assets/images/values-factory-floor.png" width="1600" height="923" alt="Honesty Uniforms" loading="lazy" data-parallax /></div><div className="manufacturing-copy"><p className="eyebrow" data-reveal>{c.label}</p><h2 data-reveal>{c.heading}</h2><p className="body-copy" data-reveal>{c.paragraph}</p></div></div></section>;
 }
 export function Testimonials() {
   const c = content.testimonials;
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 599px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 599px)');
+    const update = () => setMobile(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const reviews = c.reviews.filter((review, index, all) => all.findIndex(item => item.name.trim().toLowerCase() === review.name.trim().toLowerCase()) === index);
+  if (mobile) reviews.sort((a, b) => b.text.length - a.text.length);
   const slider = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = slider.current;
@@ -133,7 +141,7 @@ export function Testimonials() {
       element.removeAttribute('data-pop-enabled');
       notes.forEach(note => note.classList.remove('is-in-view'));
     };
-  }, [reviews.length]);
+  }, [reviews.length, mobile]);
   useEffect(() => {
     const element = slider.current;
     if (!element) return;
@@ -149,14 +157,14 @@ export function Testimonials() {
       previous = time;
       const loop = distance();
       if (!paused && time > resumeAt && loop > 0) {
-        if (element.scrollLeft <= 1) element.scrollLeft += loop;
-        element.scrollLeft -= delta * .025;
+        element.scrollLeft += delta * .025;
+        if (element.scrollLeft >= loop) element.scrollLeft -= loop;
       }
       frame = requestAnimationFrame(tick);
     };
     const update = () => {
       cancelAnimationFrame(frame); previous = 0;
-      if (media.matches) { element.scrollLeft = distance(); frame = requestAnimationFrame(tick); }
+      if (media.matches) { element.scrollLeft = 0; frame = requestAnimationFrame(tick); }
       else element.scrollLeft = 0;
     };
     const pause = () => { paused = true; };
@@ -181,7 +189,7 @@ export function Testimonials() {
       window.removeEventListener('pointercancel', resume);
       media.removeEventListener('change', update);
     };
-  }, [reviews.length]);
+  }, [reviews.length, mobile]);
   return <section className="testimonials testimonial-collage section-space" aria-labelledby="testimonials-heading">
     <div className="testimonial-sewing-art" aria-hidden="true">
       <Scissors className="testimonial-art-scissors" strokeWidth={1} />

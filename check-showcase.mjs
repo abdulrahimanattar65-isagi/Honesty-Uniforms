@@ -25,15 +25,15 @@ function page(width=1440,height=900,reduced=true){
  return {dom,$,$$,flush,timers,pointer};
 }
 const p=page(),{$,$$,flush}=p;
-assert.equal($('#showcase').dataset.index,'0');assert.equal($('#main-photo').getAttribute('src'),'assets/images/hero/1.jpg');
-assert.equal($('#preview-photo').getAttribute('src'),'assets/images/hero/2.jpg');
+assert.equal($('#showcase').dataset.index,'0');assert.equal($('#main-photo').getAttribute('src'),'assets/images/hero-1.jpg');
+assert.equal($('#preview-photo').getAttribute('src'),'assets/images/hero-2.jpg');
 assert.equal($('#current-name').textContent,'Corporate Uniforms');
 assert.equal($('#autoplay').getAttribute('aria-pressed'),'false');
 assert.equal($('.call-us').getAttribute('href'),'tel:+910000000000');
 assert.deepEqual($$('.main-nav a').map(a=>a.textContent),['About','Products','Gallery','Blogs','Contact Us']);
 for(const img of $$('img'))assert.ok(fs.existsSync(decodeURI(img.getAttribute('src').split('?')[0])));
 $('#next').click();await flush();
-assert.equal($('#showcase').dataset.index,'1');assert.equal($('#main-photo').getAttribute('src'),'assets/images/hero/2.jpg');
+assert.equal($('#showcase').dataset.index,'1');assert.equal($('#main-photo').getAttribute('src'),'assets/images/hero-2.jpg');
 assert.equal($('#showcase').style.getPropertyValue('--scene'),'#686b72');
 assert.equal($('#current-name').textContent,'Security Uniforms');
 assert.equal($('#current-count').textContent,'02');
@@ -44,7 +44,7 @@ $('#sizes [data-size="XL"]').click();assert.equal($('#sizes [data-size="XL"]').g
 $('#favorite').click();assert.equal($('#favorite').getAttribute('aria-pressed'),'true');
 $('#next').click();await flush();assert.equal($('#sizes [data-size="M"]').getAttribute('aria-pressed'),'true');assert.equal($('#favorite').getAttribute('aria-pressed'),'false');
 $('#prev').click();await flush();assert.equal($('#sizes [data-size="XL"]').getAttribute('aria-pressed'),'true');assert.equal($('#favorite').getAttribute('aria-pressed'),'true');
-$('#view-look').click();assert.equal($('#detail-dialog').open,true);assert.equal($('#detail-photo').getAttribute('src'),'assets/images/hero/1.jpg');
+$('#view-look').click();assert.equal($('#detail-dialog').open,true);assert.equal($('#detail-photo').getAttribute('src'),'assets/images/hero-1.jpg');
 assert.equal($('#detail-name').textContent,'Corporate Uniforms');assert.equal($('#detail-number').textContent,'Collection 01 / 07');
 $('#detail-sizes [data-size="S"]').click();assert.equal($('#selected-size').textContent,'Selected size: S');assert.equal($('#sizes [data-size="S"]').getAttribute('aria-pressed'),'true');
 $('#detail-dialog [data-close]').click();assert.equal($('#detail-dialog').open,false);
@@ -54,7 +54,7 @@ for(const [key,count]of [['about',3],['gallery',9],['blogs',4],['collections',8]
  $('#content-dialog [data-close]').click();
 }
 $('.main-nav [data-content="collections"]').click();$('[data-collection="7"]').click();assert.equal($('#content-title').textContent,'Security Uniforms');$('#content-dialog [data-close]').click();
-for(let i=0;i<7;i++){assert.equal($('#main-photo').getAttribute('src'),`assets/images/hero/${i+1}.jpg`);$('#next').click();await flush()}
+for(let i=0;i<7;i++){assert.equal($('#main-photo').getAttribute('src'),`assets/images/hero-${i+1}.jpg`);$('#next').click();await flush()}
 $('#next').click();$('#next').click();await flush();assert.equal($('#showcase').dataset.index,'2','rapid navigation renders only latest request');
 const before=$('#showcase').dataset.index;$('#next').click();$('#view-look').click();await flush();assert.equal($('#showcase').dataset.index,before,'opening detail cancels pending product transition');$('#detail-dialog [data-close]').click();
 $('#product-stage').dispatchEvent(new p.dom.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await flush();assert.equal($('#showcase').dataset.index,'3');

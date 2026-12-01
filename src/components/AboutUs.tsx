@@ -67,7 +67,7 @@ export function AboutUs({ home = false }: { home?: boolean }) {
   const Title = home ? 'h2' : 'h1';
   return <div ref={root} className={`about-story${home ? ' about-story-home' : ''}`}>
     <header className="about-story-banner">
-      <img src="/assets/images/about%20us/manufacturing-illustration.png" alt="Illustration of the uniform manufacturing team at their sewing machines" />
+      <img src="/assets/images/about-us-manufacturing-illustration.png" alt="Illustration of the uniform manufacturing team at their sewing machines" />
       <div className="about-story-width about-story-title">
         <Title aria-label="About Us"><svg className="about-title-sewing" viewBox="0 0 650 185" aria-hidden="true">
           <text className="about-title-stitches" x="4" y="145">About Us</text>
@@ -82,7 +82,7 @@ export function AboutUs({ home = false }: { home?: boolean }) {
       <div className="about-story-grid">
         <div className="about-story-visual">
           <figure className="about-story-photo">
-            <img src="/assets/images/about%20us/factory-exterior.png" alt="Honesty Uniforms factory exterior in Hubballi" width="1672" height="941" loading="lazy" />
+            <img src="/assets/images/about-us-factory-exterior.png" alt="Honesty Uniforms factory exterior in Hubballi" width="1672" height="941" loading="lazy" />
           </figure>
           <figure className="about-story-quote">
             <blockquote>&ldquo;A shared identity. A thoughtful design. Honesty in every stitch.&rdquo;</blockquote>

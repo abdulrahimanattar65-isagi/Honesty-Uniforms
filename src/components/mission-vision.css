@@ -1,0 +1,23 @@
+.company-purpose{background:var(--off-white);color:var(--navy)}
+.company-purpose-heading{max-width:760px;margin-bottom:42px}
+.company-purpose-heading .eyebrow{margin-bottom:16px;color:var(--orange)}
+.company-purpose-heading h2{font-size:clamp(34px,4vw,56px);line-height:1.12;letter-spacing:-.045em}
+.company-purpose-heading h2 em{font:italic 400 1.08em Georgia,serif;color:var(--orange)}
+.company-purpose-heading>p:last-child{margin-top:20px;font:400 14px/1.8 var(--heading);color:var(--body)}
+.company-purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.purpose-card{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--site-background);box-shadow:0 12px 36px #0f096b08;transition:box-shadow .3s ease,border-color .3s ease}
+.purpose-card:hover{border-color:#f5820055;box-shadow:0 16px 40px #0f096b12}
+.purpose-card-visual{position:relative;background:#f5820008;border-bottom:1px solid var(--line);padding:24px 24px 4px;color:var(--navy)}
+.purpose-card:nth-child(2) .purpose-card-visual{background:#0f096b05}
+.purpose-card-number{display:block;font:500 9px/1.5 var(--heading);letter-spacing:.16em;color:var(--body)}
+.purpose-card-art{display:block;width:100%;height:220px;margin:2px auto 0}
+.purpose-card-upload{object-fit:contain;mix-blend-mode:multiply;padding:8px 0 12px}
+.purpose-card-content{padding:30px 34px 36px}
+.purpose-card-title{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+.purpose-card-icon{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:14px;color:var(--orange);background:#f582000d;border:1px solid #f5820026}
+.purpose-card:nth-child(2) .purpose-card-icon{color:var(--navy);background:#0f096b08;border-color:#0f096b15}
+.purpose-card-title h3{font:500 clamp(26px,2.7vw,36px)/1.2 var(--heading);letter-spacing:-.04em;color:var(--navy)}
+.purpose-card-content>p{font:400 14px/1.9 var(--heading);color:var(--body);margin:0}
+@media(max-width:959px){.company-purpose-grid{gap:20px}.purpose-card-content{padding:26px}.purpose-card-art{height:190px}.purpose-card-content>p{font-size:13px}}
+@media(max-width:699px){.company-purpose-heading{margin-bottom:28px}.company-purpose-grid{grid-template-columns:1fr;gap:24px}.purpose-card{border-radius:20px}.purpose-card-visual{padding:20px 20px 0}.purpose-card-art{height:200px}.purpose-card-content{padding:24px}.purpose-card-content>p{font-size:13px;line-height:1.85}}
+@media(prefers-reduced-motion:reduce){.purpose-card{transition:none}}

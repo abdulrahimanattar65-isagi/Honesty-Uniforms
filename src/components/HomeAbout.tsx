@@ -47,8 +47,8 @@ export function HomeAbout({ page = false }: { page?: boolean }) {
           <Link className="purpose-read-more" to="/about">Read more <span className="sr-only">about Honesty Uniforms</span><span aria-hidden="true">?</span></Link>
         </div>
         <div className="purpose-photos" aria-label="Our manufacturing facility">
-          <figure><img src="/assets/images/about%20us/3.jpg" alt="Inside the Honesty Uniforms manufacturing facility" width="1600" height="923" loading="lazy" /></figure>
-          <figure><img src="/assets/images/about%20us/home-factory.png" alt="Honesty Uniforms factory in Hubballi" width="941" height="1060" loading="lazy" /></figure>
+          <figure><img src="/assets/images/values-factory-floor.png" alt="Inside the Honesty Uniforms manufacturing facility" width="1600" height="923" loading="lazy" /></figure>
+          <figure><img src="/assets/images/about-us-factory-exterior.png" alt="Honesty Uniforms factory in Hubballi" width="941" height="1060" loading="lazy" /></figure>
           <span>HUBBALLI, INDIA / EST. 2016</span>
         </div>
       </div>

@@ -1,6 +1,7 @@
-/* Contact copy and a frosted glass form over the sewing studio photograph. */
-#enquiry.contact-still-life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:7%;width:100%;min-height:880px;padding:65px max(6%,calc((100% - 1240px)/2));background:var(--off-white) url('/assets/images/contact/minimalist-sewing-accessories.png') center 64%/cover no-repeat;color:var(--navy);scroll-margin-top:95px}
-#enquiry .contact-scene{min-width:0;padding-top:25px}
+/* Contact copy with a corner photograph beside the enquiry form. */
+#enquiry.contact-still-life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:7%;width:100%;min-height:880px;padding:65px max(6%,calc((100% - 1240px)/2));background:var(--off-white);color:var(--navy);scroll-margin-top:95px}
+#enquiry .contact-scene{min-width:0;padding-top:25px;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+#enquiry .contact-corner-image{width:100%;max-width:520px;height:auto;align-self:flex-start;border-radius:16px}
 #enquiry .contact-scene-inner{width:100%;padding:0}
 #enquiry .contact-scene-copy{max-width:470px}
 #enquiry .contact-scene-copy h1,#enquiry .contact-scene-copy h2{font:400 clamp(38px,4vw,58px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:var(--navy);margin:0 0 18px;max-width:450px;text-transform:none}

@@ -15,7 +15,7 @@ export const sampleCards = [
   { title: 'Industrial Uniforms', slug: 'industrial-uniforms', image: 'construction.png', description: 'Durable workwear for demanding environments.', color: '#d5e2dd' },
   { title: 'Customized Promotional T-shirts', slug: 'promotional-tshirts', image: 'sports-duo-2.png', description: 'Bring your brand together with custom teamwear.', color: '#f2d6c9' },
   { title: 'Security Uniforms', slug: 'security-uniforms', image: 'security-guard-duo.png', description: 'A dependable, professional look for security teams.', color: '#dbe0eb' },
-].map(card => ({ ...card, image: `/assets/images/collection/supplied/${card.image}`, href: `/products/${card.slug}` }));
+].map(card => ({ ...card, image: `/assets/images/collection-supplied-${card.image}`, href: `/products/${card.slug}` }));
 
 export default function MarqueeCards({ cards = sampleCards, showHeading = true }) {
   const root = useRef(null);
@@ -40,7 +40,7 @@ export default function MarqueeCards({ cards = sampleCards, showHeading = true }
       const tween = gsap.fromTo(track, { x: 0 }, {
         x: () => -distance(), ease: 'none',
         scrollTrigger: {
-          trigger: stage, start: 'top top', end: () => `+=${distance()}`,
+          trigger: stage, start: () => `top ${document.querySelector('.header')?.getBoundingClientRect().height || 0}px`, end: () => `+=${distance()}`,
           pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
           onUpdate: self => {
             const center = self.progress * distance() + stage.clientWidth / 2;
@@ -59,6 +59,85 @@ export default function MarqueeCards({ cards = sampleCards, showHeading = true }
       return () => {
         scrollSequence.current = null;
         counter.textContent = '01';
+      };
+    }, root);
+    media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
+      const stage = root.current.querySelector('.collection-gallery-stage');
+      const viewport = root.current.querySelector('.collection-gallery-viewport');
+      const distance = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      stage.classList.add('is-scroll-pinned');
+      const tween = gsap.fromTo(viewport, { scrollLeft: 0 }, {
+        scrollLeft: distance,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stage,
+          start: () => `top ${(document.querySelector('.header')?.getBoundingClientRect().bottom || 72) + 12}px`,
+          end: () => `+=${Math.max(1, distance())}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+      const trigger = tween.scrollTrigger;
+      scrollSequence.current = trigger;
+      let frame = 0;
+      let previousTime = 0;
+      let direction = 1;
+      let position = viewport.scrollLeft;
+      const stop = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        previousTime = 0;
+        viewport.classList.remove('is-auto-scrolling');
+      };
+      const tick = time => {
+        const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+        previousTime = time;
+        if (trigger.isActive) {
+          const next = Math.min(trigger.end, window.scrollY + elapsed * .045);
+          window.scrollTo({ top: next, behavior: 'instant' });
+          if (next >= trigger.end) { stop(); return; }
+          frame = requestAnimationFrame(tick);
+          return;
+        }
+        const limit = viewport.scrollWidth - viewport.clientWidth;
+        position = Math.max(0, Math.min(limit, position + direction * elapsed * .045));
+        viewport.scrollLeft = position;
+        if (position >= limit) direction = -1;
+        else if (position <= 0) direction = 1;
+        frame = requestAnimationFrame(tick);
+      };
+      const start = event => {
+        if (event?.pointerType === 'touch') return;
+        if (frame || document.hidden || viewport.scrollWidth <= viewport.clientWidth) return;
+        position = viewport.scrollLeft;
+        viewport.classList.add('is-auto-scrolling');
+        frame = requestAnimationFrame(tick);
+      };
+      const leave = event => { if (event.pointerType !== 'touch') stop(); };
+      const visibility = () => { if (document.hidden) stop(); };
+      const observer = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) stop();
+      });
+      observer.observe(viewport);
+      viewport.addEventListener('pointerenter', start);
+      viewport.addEventListener('pointerleave', leave);
+      viewport.addEventListener('touchstart', stop, { passive: true });
+      viewport.addEventListener('touchcancel', stop, { passive: true });
+      viewport.addEventListener('focusin', stop);
+      document.addEventListener('visibilitychange', visibility);
+      return () => {
+        stop();
+        scrollSequence.current = null;
+        stage.classList.remove('is-scroll-pinned');
+        observer.disconnect();
+        viewport.removeEventListener('pointerenter', start);
+        viewport.removeEventListener('pointerleave', leave);
+        viewport.removeEventListener('touchstart', stop);
+        viewport.removeEventListener('touchcancel', stop);
+        viewport.removeEventListener('focusin', stop);
+        document.removeEventListener('visibilitychange', visibility);
       };
     }, root);
     return () => media.revert();

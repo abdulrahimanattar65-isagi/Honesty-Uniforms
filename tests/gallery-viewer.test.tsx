@@ -18,8 +18,8 @@ const { GalleryExperience } = await import('../src/components/GalleryExperience'
 const { gsap } = await import('gsap');
 const { ScrollTrigger } = await import('gsap/ScrollTrigger');
 const images = [
-  { src: '/assets/images/gallery/factory-1.webp', alt: 'Uniform fabric being stitched' },
-  { src: '/assets/images/gallery/factory-2.webp', alt: 'Team member sewing red uniforms' },
+  { src: '/assets/images/gallery-factory-1.webp', alt: 'Uniform fabric being stitched' },
+  { src: '/assets/images/gallery-factory-2.webp', alt: 'Team member sewing red uniforms' },
 ];
 function mount() { render(<MemoryRouter><GalleryExperience images={images} /></MemoryRouter>); }
 afterEach(() => cleanup());
@@ -33,7 +33,7 @@ test('every photo opens the selected full image, including the central factory',
     fireEvent.click(buttons[index]);
     const dialog = screen.getByRole('dialog', { name: 'Gallery image viewer' });
     const image = within(dialog).getByRole('img');
-    assert.equal(image.getAttribute('src'), index === 0 ? '/assets/images/gallery/factory-exterior.png' : images[index - 1].src);
+    assert.equal(image.getAttribute('src'), index === 0 ? '/assets/images/gallery-factory-exterior.png' : images[index - 1].src);
     assert.equal(document.body.style.overflow, 'hidden');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close image viewer' }));
     assert.equal(screen.queryByRole('dialog'), null);

@@ -1,4 +1,4 @@
-.delivery-road{--truck-width:clamp(250px,30vw,410px);height:calc(var(--truck-width) * .47);position:relative;overflow:hidden;pointer-events:none;border-bottom:1px solid var(--line);margin-top:clamp(16px,2vw,24px);margin-bottom:-1px;background:var(--site-background)}
+.delivery-road{--truck-width:clamp(250px,30vw,410px);height:calc(var(--truck-width) * .47);position:relative;overflow:hidden;pointer-events:none;border-bottom:1px solid var(--line);margin-top:clamp(48px,6vw,88px);margin-bottom:-1px;background:var(--site-background)}
 .delivery-center-logo{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:0}
 .delivery-center-logo img{display:block;width:clamp(150px,18vw,220px);height:auto}
 .delivery-road .delivery-truck{z-index:1}
@@ -21,3 +21,12 @@
 @media(max-width:599px){.delivery-road{--truck-width:clamp(210px,58vw,280px)}}
 @media(prefers-reduced-motion:reduce){.delivery-truck{left:auto;right:calc(var(--truck-width) * -.88);transform:none;will-change:auto}.delivery-smoke{display:none}.delivery-truck-body{animation:none!important}}
 @media(max-width:599px) and (prefers-reduced-motion:reduce){.delivery-truck{right:calc(var(--truck-width) * -1 - 24px)}}
+.delivery-scene{position:relative}
+.delivery-illustrations{position:absolute;bottom:calc(100% + 12px);left:8%;right:8%;height:clamp(30px,4vw,56px);pointer-events:none;color:var(--navy)}
+.delivery-stitch{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+.delivery-doodle{position:absolute;top:50%;width:clamp(25px,3.2vw,44px);height:clamp(25px,3.2vw,44px);opacity:.28;background:var(--site-background);padding:3px}
+.delivery-doodle-scissors{left:2%;transform:translateY(-50%) rotate(-20deg);color:var(--orange);opacity:.5}
+.delivery-doodle-ruler{left:25%;transform:translateY(-50%) rotate(22deg)}
+.delivery-doodle-shirt{left:48%;transform:translateY(-50%) rotate(-8deg)}
+.delivery-doodle-sparkles{left:71%;transform:translateY(-50%);color:var(--orange);opacity:.45}
+.delivery-doodle-package{right:1%;transform:translateY(-50%) rotate(9deg)}
