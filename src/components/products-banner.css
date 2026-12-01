@@ -1,5 +1,4 @@
-.products-banner{background:var(--off-white);color:var(--navy);overflow:hidden}
-.products-banner:has(+.collection-gallery){background:#f4f0e6}
+.products-banner{background:#fff;color:var(--navy);overflow:hidden}
 .products-banner-inner{width:90%;max-width:1680px;min-height:clamp(260px,22vw,380px);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%;padding-block:24px}
 .products-banner-copy h1{margin:0;font:600 clamp(64px,10.5vw,190px)/1 var(--heading);letter-spacing:-.06em;color:var(--navy)}
 .products-banner-copy nav{display:flex;align-items:center;gap:14px;margin-top:32px;font:700 11px/1.5 var(--heading);text-transform:uppercase;letter-spacing:.13em;color:var(--body)}
@@ -8,6 +7,17 @@
 .products-banner-illustration img{position:absolute;bottom:0;left:0;display:block;width:100%;height:auto}
 .products-banner-illustration:not(.faq-banner-illustration){transform:translateX(24px)}
 .faq-banner-illustration{aspect-ratio:1672/800}
+.products-banner .contact-banner-illustration{aspect-ratio:2/1;transform:none}
+.contact-page .products-banner-copy h1{font-size:clamp(56px,8vw,132px)}
 @media(max-width:900px){.products-banner-inner{min-height:255px}.products-banner-copy nav{margin-top:22px;font-size:10px;gap:9px}}
-@media(max-width:650px){.products-banner-inner{grid-template-columns:1fr;min-height:0;gap:16px;padding-block:24px}.products-banner-copy h1{font-size:clamp(60px,17vw,100px)}.products-banner-copy nav{margin-top:12px;font-size:9px}.products-banner-illustration{width:min(100%,400px);justify-self:center}}
-@media(max-width:650px){.products-banner-illustration:not(.faq-banner-illustration){transform:none}}
+@media(max-width:650px){
+  .products-banner{background:var(--off-white)}
+  .products-banner-inner{position:relative;min-height:190px;grid-template-columns:1fr 1fr;gap:0;padding-block:22px}
+  .products-banner-copy{min-width:0}
+  .products-banner-copy h1{font-size:clamp(28px,10vw,65px);line-height:1.2}
+  .products-banner-copy nav{margin-top:4px;font-size:8px;gap:5px}
+  .products-banner-illustration,.products-banner .contact-banner-illustration{position:absolute;right:-2.22%;top:12px;width:53.33%;height:calc(100% - 24px);aspect-ratio:auto;transform:none;display:flex;align-items:center}
+  .products-banner-illustration:not(.faq-banner-illustration){transform:none}
+  .products-banner-illustration img{position:static;width:100%;height:auto}
+  .contact-page .products-banner-copy h1{font-size:clamp(24px,8.2vw,53px);white-space:nowrap}
+}

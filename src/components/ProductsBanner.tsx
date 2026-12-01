@@ -23,7 +23,7 @@ export function ProductsBanner({
           <span aria-current="page">{title}</span>
         </nav>
       </div>
-      <div className={`products-banner-illustration${title === 'FAQs' ? ' faq-banner-illustration' : ''}`}>
+      <div className={`products-banner-illustration${title === 'FAQs' ? ' faq-banner-illustration' : ''}${title === 'Contact Us' ? ' contact-banner-illustration' : ''}`}>
         <img src={illustration} alt={illustrationAlt} width="1672" height="941" />
       </div>
     </div>

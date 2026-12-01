@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useMeasuredLayoutEffect } from '../hooks/useMeasuredLayoutEffect';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { gsap } from 'gsap';
@@ -21,7 +22,7 @@ export default function MarqueeCards({ cards = sampleCards, showHeading = true }
   const root = useRef(null);
   const scrollSequence = useRef(null);
 
-  useLayoutEffect(() => {
+  useMeasuredLayoutEffect(root, () => {
     if (!root.current || !cards.length) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();

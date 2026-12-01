@@ -1,6 +1,7 @@
+import { useMeasuredLayoutEffect } from '../hooks/useMeasuredLayoutEffect';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './about-us.css';
@@ -14,7 +15,7 @@ const facts = [
 
 export function AboutUs({ home = false }: { home?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
+  useMeasuredLayoutEffect(root, () => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {

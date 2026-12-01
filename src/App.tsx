@@ -15,7 +15,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Header } from './components/Header';
 import { HeroShowcase } from './components/EditorialHero';
 import { ContactEnquiry } from './components/ContactEnquiry';
-import { CollectionsShowcase, CompanyIntroduction, FAQAccordion, Footer, LatestBlogs, ManufacturingJourney, MissionVisionSection, PromotionalSection, StatisticsSection, Testimonials, ValuesSection } from './components/Sections';
+import { CollectionsShowcase, FAQAccordion, Footer, LatestBlogs, ManufacturingJourney, MissionVisionSection, PromotionalSection, Testimonials, ValuesSection } from './components/Sections';
 import { categories, content } from './data/content';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
@@ -134,7 +134,7 @@ export default function App() {
     <Route path="/gallery" element={<GalleryPreview />} />
     <Route path="/blogs" element={<Navigate to="/" replace />} />
     <Route path="/blog/:slug" element={<BlogArticle />} />
-    <Route path="/contact" element={<div className="contact-page"><ContactEnquiry editorial /></div>} />
+    <Route path="/contact" element={<div className="contact-page"><ProductsBanner title="Contact Us" illustration="/assets/images/contact-support-illustration.png" illustrationAlt="Customer support illustration with an envelope, phone, headset and location pin" /><ContactEnquiry /></div>} />
     <Route path="*" element={<section className="route-preview section-space page-width"><h2>Home</h2><Link className="text-link" to="/">Home<ArrowUpRight size={18} /></Link></section>} />
   </Routes></main><Footer /></>;
 }

@@ -1,51 +1,17 @@
+import { useMeasuredLayoutEffect } from '../hooks/useMeasuredLayoutEffect';
 import { LatestNews } from './LatestNews';
 import { DeliveryTruck } from './DeliveryTruck';
-import './location-visit.css';
 import './attention-detail.css';
 import './testimonial-collage.css';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus, MapPin, Navigation, Phone, Scissors, Shirt, Ruler, Sparkles } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowUpRight, Plus, Scissors, Shirt, Ruler, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { categories, content, mapEmbed, mapLink, navLinks } from '../data/content';
+import { categories, content, mapLink, navLinks } from '../data/content';
 import MarqueeCards from './MarqueeCards.jsx';
-import { HomeAbout } from './HomeAbout';
-import { AboutCopy } from './AboutCopy';
 export { MissionVisionSection } from './MissionVision';
-
-export function TextLink({ to, children, light = false }: { to: string; children: React.ReactNode; light?: boolean }) {
-  return <Link className={`text-link ${light ? 'text-link-light' : ''}`} to={to}><span>{children}</span><ArrowUpRight size={19} aria-hidden="true" /></Link>;
-}
-export function SectionHeading({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
-  return <div className="section-heading" data-reveal><div><p className="eyebrow">{label}</p><h2>{title}</h2></div>{children}</div>;
-}
-export function CompanyIntroduction({ showViewMore = true, homeLayout = false }: { showViewMore?: boolean; homeLayout?: boolean }) {
-  const c = content.introduction;
-  if (homeLayout) return <HomeAbout />;
-  return <section className="company-section company-stacked section-space" aria-labelledby="about-us-heading"><div className="company-photo" data-mask="bottom"><img src="/assets/images/about-us-factory-exterior.png" alt="Honesty Uniforms manufacturing facility" width="941" height="1060" loading="lazy" /></div><div className="company-copy page-width"><h2 id="about-us-heading" className="about-us-heading" data-reveal>About us</h2><p className="eyebrow" data-reveal>{c.label}</p><h2 id="company-heading" data-reveal>{c.heading}</h2><div className="company-story"><AboutCopy /></div>{showViewMore && <div data-reveal><TextLink to="/about">{c.button}</TextLink></div>}</div></section>;
-}
-export function StatisticsSection() {
-  const root = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  useLayoutEffect(() => {
-    if (!root.current || reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      root.current?.querySelectorAll<HTMLElement>('[data-stat]').forEach(el => {
-        const target = Number(el.dataset.stat), value = { number: 0 };
-        ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => { gsap.to(value, { number: target, duration: 1.5, ease: 'power2.out', onUpdate: () => { el.textContent = `${Math.round(value.number)}+`; } }); } });
-      });
-    }, root);
-    return () => ctx.revert();
-  }, [reduced]);
-  return <div ref={root} className="statistics page-width">{content.statistics.map(stat => <div className="statistic" key={stat.label} data-reveal><span data-stat={stat.value}>{stat.value}+</span><p>{stat.label}</p></div>)}</div>;
-}
-export function CollectionBanner() {
-  const c = content.banner;
-  return <section className="collection-banner"><div className="banner-image"><img src="/assets/images/values-factory-floor.png" width="1600" height="923" loading="lazy" alt="Honesty Uniforms" data-parallax /></div><div className="banner-overlay" /><div className="banner-copy page-width"><h2 data-reveal>{c.heading}</h2><p data-reveal>{c.description}</p><div data-reveal><TextLink to="/gallery" light>{c.button}</TextLink></div></div></section>;
-}
 export function CollectionsShowcase({ showHeading = true }: { showHeading?: boolean }) {
   return <MarqueeCards showHeading={showHeading} />;
 }
@@ -66,7 +32,7 @@ const valueDescriptions = ['Quality fabrics. Carefully crafted.', 'Your timeline
 export function ValuesSection() {
   const root = useRef<HTMLElement>(null);
   const sequence = useRef<gsap.core.Timeline | null>(null);
-  useLayoutEffect(() => {
+  useMeasuredLayoutEffect(root, () => {
     if (!root.current) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
@@ -217,21 +183,6 @@ export function Testimonials() {
     </div>
   </section>;
 }
-export function LocationMap() {
-  const c = content.location;
-  return <section className="location-visit page-width" aria-labelledby="location-visit-title">
-    <div className="visit-heading" data-reveal><div><p className="eyebrow">COME SAY HELLO</p><h2 id="location-visit-title">A little closer to <em>your team.</em></h2></div><span className="visit-city"><span aria-hidden="true" />Hubballi, Karnataka</span></div>
-    <div className="visit-layout">
-      <div className="visit-card" data-reveal>
-        <div className="visit-card-top"><span className="visit-pin"><MapPin size={22} strokeWidth={1.5} aria-hidden="true" /></span><span>YOUR UNIFORM DESTINATION</span></div>
-        <h3>{c.name}</h3><address>{c.address}</address>
-        <div className="visit-landmark"><Navigation size={17} aria-hidden="true" /><p><strong>Easy to find</strong>Opposite Shankar Math, near Kalamman Agasi Circle.</p></div>
-        <div className="visit-actions"><a className="visit-directions" href={mapLink} target="_blank" rel="noopener noreferrer">Get directions<ArrowUpRight size={18} aria-hidden="true" /></a><a className="visit-call" href={content.contact.phoneHref}><Phone size={16} aria-hidden="true" />Call our team</a></div>
-      </div>
-      <div className="visit-map-panel"><div className="visit-map-toolbar"><span><span aria-hidden="true" />FIND US IN HUBBALLI</span><a href={mapLink} target="_blank" rel="noopener noreferrer">Open map<ArrowUpRight size={14} aria-hidden="true" /></a></div><iframe src={mapEmbed} title={c.name} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" /><div className="visit-map-footer"><MapPin size={14} aria-hidden="true" /><span>Made in Hubballi. Worn with pride.</span></div></div>
-    </div>
-  </section>;
-}
 export function FAQAccordion() {
   const [open, setOpen] = useState<number | null>(0);
   const reduced = useReducedMotion();
@@ -243,5 +194,5 @@ export function LatestBlogs() {
 export function Footer() {
   const c = content.footer;
   const productOrder = [1, 6, 0, 2, 3, 4, 5, 7];
-  return <><DeliveryTruck /><footer className="site-footer"><div className="page-width footer-main"><div><h2>{c.quick}</h2><nav aria-label="Footer navigation">{navLinks.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav></div><div className={'footer-products'}><h2>{c.products}</h2><nav aria-label="Product categories">{productOrder.map(i => <Link key={categories[i].slug} to={`/products/${categories[i].slug}`}>{categories[i].name}</Link>)}</nav></div><div className="footer-contact"><div className="footer-location"><div className="footer-contact-details"><h2>{c.contact}</h2><a href={content.contact.phoneHref}>{content.contact.phone}</a><a href={`mailto:${content.contact.email}`}>{content.contact.email}</a><address><a href={mapLink} target="_blank" rel="noopener noreferrer">{content.contact.address}</a></address></div><div className="footer-map"><div className="footer-map-viewport"><iframe src={mapEmbed} title="Honesty Uniforms location in Hubballi" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" /></div><a href={mapLink} target="_blank" rel="noopener noreferrer">Get directions<ArrowUpRight size={12} aria-hidden="true" /></a></div></div></div></div><div className="page-width footer-bottom"><span><strong>{c.copyright}</strong></span><span><strong>{c.credit}</strong> <a href={c.designerUrl} target="_blank" rel="noopener noreferrer"><strong>{c.designer}</strong></a></span></div></footer></>;
+  return <><DeliveryTruck /><footer className="site-footer"><div className="page-width footer-main"><div><h2>{c.quick}</h2><nav aria-label="Footer navigation">{navLinks.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav></div><div className={'footer-products'}><h2>{c.products}</h2><nav aria-label="Product categories">{productOrder.map(i => <Link key={categories[i].slug} to={`/products/${categories[i].slug}`}>{categories[i].name}</Link>)}</nav></div><div className="footer-contact"><div className="footer-location"><div className="footer-contact-details"><h2>{c.contact}</h2><a href={content.contact.phoneHref}>{content.contact.phone}</a><a href={`mailto:${content.contact.email}`}>{content.contact.email}</a><address><a href={mapLink} target="_blank" rel="noopener noreferrer">{content.contact.address}</a></address></div><div className="footer-map"><div className="footer-map-viewport"><a className="footer-map-cover" href={mapLink} target="_blank" rel="noopener noreferrer" aria-label="Open Honesty Uniforms location in Google Maps"><img src="/assets/images/global-pin-network-map.png" alt="World map with connected orange and navy location pins" width="1774" height="887" loading="lazy" decoding="async" /></a></div><a href={mapLink} target="_blank" rel="noopener noreferrer">Get directions<ArrowUpRight size={12} aria-hidden="true" /></a></div></div></div></div><div className="page-width footer-bottom"><span><strong>{c.copyright}</strong></span><span><strong>{c.credit}</strong> <a href={c.designerUrl} target="_blank" rel="noopener noreferrer"><strong>{c.designer}</strong></a></span></div></footer></>;
 }

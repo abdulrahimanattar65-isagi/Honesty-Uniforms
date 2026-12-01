@@ -15,15 +15,13 @@ dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; 
 const { render, screen, fireEvent, cleanup, within } = await import('@testing-library/react');
 const { MemoryRouter } = await import('react-router-dom');
 const { GalleryExperience } = await import('../src/components/GalleryExperience');
-const { gsap } = await import('gsap');
-const { ScrollTrigger } = await import('gsap/ScrollTrigger');
 const images = [
   { src: '/assets/images/gallery-factory-1.webp', alt: 'Uniform fabric being stitched' },
   { src: '/assets/images/gallery-factory-2.webp', alt: 'Team member sewing red uniforms' },
 ];
 function mount() { render(<MemoryRouter><GalleryExperience images={images} /></MemoryRouter>); }
 afterEach(() => cleanup());
-after(() => { ScrollTrigger.disable(); gsap.ticker.sleep(); dom.window.close(); });
+after(() => dom.window.close());
 
 test('every photo opens the selected full image, including the central factory', () => {
   mount();

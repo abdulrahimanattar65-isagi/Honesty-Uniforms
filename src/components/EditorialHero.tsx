@@ -19,9 +19,15 @@ export function HeroShowcase() {
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    // Load the original files before they enter the animated frame.
-    heroProducts.forEach(item => { const image = document.createElement('img'); image.src = item.hero; });
-  }, []);
+    // Fetch only the next slide, at low priority, after the current page paints.
+    const timer = window.setTimeout(() => {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.decoding = 'async';
+      image.src = heroProducts[(active + 1) % heroProducts.length].hero;
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [active]);
   useEffect(() => {
     if (paused || reducedMotion) return;
     const timer = window.setInterval(() => {

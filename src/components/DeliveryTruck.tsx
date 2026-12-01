@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useMeasuredLayoutEffect } from '../hooks/useMeasuredLayoutEffect';
+import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLocation } from 'react-router-dom';
@@ -9,8 +10,10 @@ import './delivery-truck.css';
 export function DeliveryTruck() {
   const road = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
-  useLayoutEffect(() => {
-    if (!road.current) return;
+  useMeasuredLayoutEffect(road, () => {
+    // During route replacement the footer can briefly have no layout. Keep its
+    // static illustration rather than registering a zero-length scroll trigger.
+    if (!road.current || road.current.clientWidth === 0 || road.current.clientHeight === 0) return;
     gsap.registerPlugin(ScrollTrigger);
     const element = road.current;
     const truck = element.querySelector<HTMLElement>('.delivery-truck')!;

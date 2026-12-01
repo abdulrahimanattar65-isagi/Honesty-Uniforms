@@ -15,13 +15,20 @@ dom.window.matchMedia = ((query: string) => {
   const max = query.match(/max-width:\s*(\d+)px/);
   return { matches: !query.includes('reduced-motion: reduce') && (!min || viewportWidth >= Number(min[1])) && (!max || viewportWidth <= Number(max[1])), media: query, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} };
 }) as any;
-dom.window.scrollTo = () => {};
+let scrollPosition = 0;
+dom.window.scrollTo = ((options: ScrollToOptions | number, y?: number) => {
+  scrollPosition = typeof options === 'number' ? y ?? 0 : options.top ?? 0;
+}) as any;
+Object.defineProperty(dom.window, 'scrollY', { get: () => scrollPosition });
+Object.defineProperty(dom.window, 'pageYOffset', { get: () => scrollPosition });
 dom.window.HTMLElement.prototype.scrollIntoView = () => {};
+let collapsedLayout = false;
 dom.window.HTMLElement.prototype.getBoundingClientRect = function () {
+  if (collapsedLayout) return { x: 0, y: 0, top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0, toJSON() {} };
   return { x: 0, y: 500, top: 500, bottom: 700, left: 0, right: 1200, width: 1200, height: 200, toJSON() {} };
 };
 for (const [key, value] of Object.entries({ clientWidth: 1200, offsetWidth: 1200, clientHeight: 200, offsetHeight: 200, scrollWidth: 3600, scrollHeight: 12000 })) {
-  Object.defineProperty(dom.window.HTMLElement.prototype, key, { get: () => value, configurable: true });
+  Object.defineProperty(dom.window.HTMLElement.prototype, key, { get: () => collapsedLayout ? 0 : value, configurable: true });
 }
 class Observer { observe() {} unobserve() {} disconnect() {} }
 (globalThis as any).ResizeObserver = Observer;
@@ -35,18 +42,44 @@ const { gsap } = await import('gsap');
 const { ScrollTrigger } = await import('gsap/ScrollTrigger');
 const { categories } = await import('../src/data/content');
 const routes = ['/products', '/gallery', ...categories.map(category => `/products/${category.slug}`), '/faqs', '/contact', '/', '/about'];
+const usedImagePaths = new Set<string>();
 function Controls() {
   const navigate = useNavigate();
   return <div>{routes.map(path => <button key={path} onClick={() => navigate(path)}>{path}</button>)}</div>;
 }
 afterEach(cleanup);
-after(() => { ScrollTrigger.disable(); gsap.ticker.sleep(); dom.window.close(); });
+after(() => {
+  fs.mkdirSync('.tools', { recursive: true });
+  fs.writeFileSync('.tools/navigation-image-usage.json', JSON.stringify([...usedImagePaths].sort(), null, 2));
+  ScrollTrigger.disable(); gsap.ticker.sleep(); dom.window.close();
+});
+
+test('navigation remains mounted while the incoming page has not been measured yet', async () => {
+  const view = render(<MemoryRouter initialEntries={['/contact']}><Controls /><App /></MemoryRouter>);
+  for (const path of routes) {
+    try {
+      collapsedLayout = true;
+      fireEvent.click(view.getByRole('button', { name: path, exact: true }));
+      assert.ok(view.container.querySelector('.site-navigation'), `${path} keeps the header`);
+      assert.ok(view.container.querySelector('main'), `${path} keeps the page`);
+    } finally {
+      collapsedLayout = false;
+    }
+    await act(() => new Promise(resolve => setTimeout(resolve, 40)));
+    if (path === '/products' || path === '/' || path === '/about') {
+      assert.ok(ScrollTrigger.getAll().length > 0, `${path} initialises animations after layout becomes available`);
+    }
+    for (const trigger of ScrollTrigger.getAll()) assert.ok(trigger.trigger?.isConnected, 'deferred initialisation never targets the old route');
+  }
+});
 for (const width of [1280, 390]) test(`pages paint immediately during repeated navigation at ${width}px with motion and pins enabled`, async () => {
   viewportWidth = width;
   Object.defineProperty(dom.window, 'innerWidth', { value: width, configurable: true });
   const view = render(<React.StrictMode><MemoryRouter initialEntries={['/about']}><Controls /><App /></MemoryRouter></React.StrictMode>);
   for (let cycle = 0; cycle < 2; cycle++) {
     for (const path of routes) {
+      scrollPosition = 3500;
+      ScrollTrigger.update();
       fireEvent.click(view.getByRole('button', { name: path, exact: true }));
       // Before any animation tick or asset load, route content is readable.
       for (const content of view.container.querySelectorAll<HTMLElement>('main [data-reveal]')) {
@@ -64,6 +97,7 @@ for (const width of [1280, 390]) test(`pages paint immediately during repeated n
         const url = image.getAttribute('src') || image.getAttribute('srcset');
         if (url?.startsWith('/assets/images/')) {
           const file = decodeURIComponent(url.split('?')[0]);
+          usedImagePaths.add(file);
           assert.ok(fs.existsSync('.' + file), `${path}: image exists: ${file}`);
           assert.equal(file.slice('/assets/images/'.length).includes('/'), false, 'image paths are flat');
         }

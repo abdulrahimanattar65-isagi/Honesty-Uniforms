@@ -4,7 +4,7 @@ import { categories, content, mapLink } from '../data/content';
 import './contact-enquiry.css';
 const PHONE_PATTERN = String.raw`\+?[0-9][0-9\s\(\)\-]{6,18}[0-9]`;
 
-export function ContactEnquiry({ editorial = false }: { editorial?: boolean }) {
+export function ContactEnquiry() {
   const c = content.contact;
   const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 599px)').matches);
   useEffect(() => {
@@ -41,7 +41,7 @@ export function ContactEnquiry({ editorial = false }: { editorial?: boolean }) {
   return <section className="contact-still-life" id="enquiry" aria-labelledby="contact-heading">
     <div className="contact-scene">
       <div className="contact-scene-inner"><div className="contact-scene-copy">
-        {editorial ? <h1 id="contact-heading">Contact Us</h1> : <h2 id="contact-heading">{c.heading}</h2>}
+        <h2 id="contact-heading">{c.heading}</h2>
         <p className="contact-scene-intro">Let us create uniforms that reflect your identity.<br />Send an enquiry, write an email or give us a call.</p>
         <div className="contact-scene-details">
           <div className="contact-address"><h3>Address</h3><a href={mapLink} target="_blank" rel="noopener noreferrer">{c.address}</a></div>
