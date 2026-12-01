@@ -56,3 +56,23 @@ test('route layouts refresh after navigation and late image loads, then stop on 
     assert.equal(refreshes, afterUnmount, 'old route refresh is cancelled');
   } finally { ScrollTrigger.refresh = originalRefresh; }
 });
+
+test('the first route refresh cannot restore the previous page scroll, while late loads preserve user scroll', async () => {
+  const originalRefresh = ScrollTrigger.refresh;
+  let restoreOldPosition = true;
+  ScrollTrigger.refresh = (() => {
+    if (restoreOldPosition) scrollPosition = 3500;
+  }) as typeof ScrollTrigger.refresh;
+  try {
+    const view = render(<Page path="/about" />);
+    await act(() => new Promise(resolve => setTimeout(resolve, 40)));
+    assert.equal(scrollPosition, 0, 'About stays at the top after pin layout refresh');
+    restoreOldPosition = false;
+    scrollPosition = 600;
+    view.container.querySelector('[data-mask]')!.dispatchEvent(new dom.window.Event('load'));
+    await act(() => new Promise(resolve => setTimeout(resolve, 40)));
+    assert.equal(scrollPosition, 600, 'loading another image does not jump back to the top');
+  } finally {
+    ScrollTrigger.refresh = originalRefresh;
+  }
+});

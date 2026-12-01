@@ -1,2 +1,0 @@
-﻿from pathlib import Path
-p=Path('src/components/VideoHero.tsx');s=p.read_text(encoding='utf-8').replace('alt="" loading="lazy" /></button>\n      <button className="floating-preview floating-preview-bottom"', 'alt={categories[prevIndex].name} loading="lazy" /></button>\n      <button className="floating-preview floating-preview-bottom"');s=s.replace('alt="" loading="lazy" /></button>\n      <footer', 'alt={categories[nextIndex].name} loading="lazy" /></button>\n      <footer');p.write_text(s,encoding='utf-8')

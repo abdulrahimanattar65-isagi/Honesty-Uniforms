@@ -1,0 +1,22 @@
+.desktop-gallery{position:relative;height:100svh;min-height:640px;background:var(--site-background);color:var(--navy);isolation:isolate;overflow:hidden}
+.desktop-gallery-header{position:absolute;top:112px;left:5%;right:5%;z-index:3;pointer-events:none;text-align:center}
+.desktop-gallery-header p{font-size:10px;line-height:1.6;font-weight:500;letter-spacing:.17em;color:var(--navy);margin-bottom:9px}
+.desktop-gallery-header h1{font:500 clamp(32px,3.8vw,56px)/1.16 var(--heading);letter-spacing:-.045em;color:var(--navy)}
+.desktop-gallery-window{position:absolute;inset:220px 0 72px;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:size}
+.factory-collage{position:relative;flex:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(12px,1.2vw,22px);width:min(94vw,1800px);height:100%;transform-origin:50% 50%;will-change:transform}
+.factory-collage figure{position:relative;margin:0;overflow:hidden;background:var(--off-white);width:100%;height:100%;min-width:0;min-height:0;border-radius:6px}
+.factory-collage img{display:block;width:100%;height:100%;object-fit:cover}
+.factory-collage .factory-collage-centre{grid-column:3 / span 4;grid-row:2 / span 2;background:transparent}
+.factory-collage-centre img{object-fit:contain;object-position:50% 50%}
+.factory-collage-photo{will-change:transform,opacity}
+.factory-collage-photo img{transition:transform .6s ease}
+@media(hover:hover){.factory-collage-photo:hover img{transform:scale(1.06)}}
+.desktop-gallery-hint{position:absolute;z-index:3;bottom:71px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:11px;letter-spacing:.04em;color:var(--body);pointer-events:none}
+.desktop-gallery-hint svg{color:var(--orange)}
+.desktop-gallery-bottom{position:absolute;bottom:26px;left:5%;right:5%;display:flex;justify-content:space-between;gap:16px;font-size:9px;letter-spacing:.14em;color:var(--body);pointer-events:none}
+.desktop-gallery-outro{display:flex;align-items:center;justify-content:space-between;gap:36px;padding-block:80px}
+.desktop-gallery-outro h2{font-size:clamp(30px,4vw,56px);margin-bottom:18px}
+.desktop-gallery-outro p:not(.eyebrow){font-size:13px;line-height:1.8;color:var(--body)}
+.desktop-gallery-outro .button{flex:none}
+@media(max-height:750px){.desktop-gallery-header{top:100px}.desktop-gallery-window{inset:190px 0 65px}.desktop-gallery{min-height:560px}}
+@media(prefers-reduced-motion:reduce){.factory-collage,.factory-collage-photo{will-change:auto}.desktop-gallery-hint{display:none}.factory-collage-photo img{transition:none}}

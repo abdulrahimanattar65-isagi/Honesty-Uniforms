@@ -1,2 +1,0 @@
-﻿from pathlib import Path
-p=Path('inspect-new-video.py');s=p.read_text(encoding='utf-8-sig').replace('From Klickpin.com- 1034209501953033190-pin-id-1034209501953033190.mp4','From Klickpin.com- Smart peaceful debate ideas made to spark ideas in seconds with easy charm for informed daily thinki-pin-id-1113092864155584521.mp4').replace('new-video-','latest-video-').replace('new-video-sheet.jpg','latest-video-sheet.jpg');Path('inspect-latest-video.py').write_text(s,encoding='utf-8')

@@ -93,6 +93,19 @@ for (const width of [1280, 390]) test(`pages paint immediately during repeated n
       const main = view.container.querySelector('main');
       assert.ok(main?.textContent?.length, `${path} has page content`);
       assert.equal(view.container.querySelectorAll('main').length, 1);
+      assert.equal(scrollPosition, 0, `${path} remains at the top after animation refresh`);
+      if (path === '/about') {
+        assert.equal(main!.querySelectorAll('.pin-spacer').length, 0, 'About has no leftover homepage pin spacing');
+        const about = main!.querySelector('.about-story')!;
+        assert.ok(!about.classList.contains('about-story-home'));
+        for (const selector of ['.about-title-fill', '.about-story-banner > img', '.about-story-visual', '.about-story-copy > *']) {
+          for (const element of about.querySelectorAll<HTMLElement>(selector)) {
+            assert.ok(!element.style.opacity || element.style.opacity === '1', 'About content is visible');
+            assert.equal(element.style.clipPath, '', 'About title is not clipped by the homepage animation');
+            assert.equal(element.style.transform, '', 'About content is not moved off screen');
+          }
+        }
+      }
       for (const image of view.container.querySelectorAll('img, source[srcset]')) {
         const url = image.getAttribute('src') || image.getAttribute('srcset');
         if (url?.startsWith('/assets/images/')) {

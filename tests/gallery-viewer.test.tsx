@@ -12,7 +12,7 @@ dom.window.matchMedia = ((query: string) => ({ matches: query.includes('reduced-
 // jsdom has no native modal implementation; exercise React's state and event handling.
 dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
 dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
-const { render, screen, fireEvent, cleanup, within } = await import('@testing-library/react');
+const { render, screen, fireEvent, cleanup, within, act } = await import('@testing-library/react');
 const { MemoryRouter } = await import('react-router-dom');
 const { GalleryExperience } = await import('../src/components/GalleryExperience');
 const images = [
@@ -67,4 +67,36 @@ test('outside click closes the viewer and unmount restores the existing scroll s
   cleanup();
   assert.equal(document.body.style.overflow, 'auto');
   document.body.style.overflow = '';
+});
+
+test('mobile keeps the mosaic and switching to desktop restores the collage with the viewer still working', () => {
+  const originalMatchMedia = dom.window.matchMedia;
+  const listeners = new Set<() => void>();
+  const mobileMedia = {
+    matches: true, media: '(max-width: 699px)',
+    addEventListener: (_event: string, listener: () => void) => listeners.add(listener),
+    removeEventListener: (_event: string, listener: () => void) => listeners.delete(listener),
+  };
+  dom.window.matchMedia = ((query: string) => query === mobileMedia.media ? mobileMedia : originalMatchMedia(query)) as any;
+  try {
+    mount();
+    assert.ok(document.querySelector('.gallery-mosaic'));
+    assert.equal(document.querySelector('.factory-collage'), null);
+    fireEvent.click(screen.getAllByRole('button', { name: /^View image:/ })[1]);
+    act(() => {
+      mobileMedia.matches = false;
+      listeners.forEach(listener => listener());
+    });
+    assert.equal(document.querySelector('.gallery-mosaic'), null);
+    assert.ok(document.querySelector('.factory-collage'));
+    assert.equal(screen.getAllByRole('button', { name: /^View image:/ }).length, 3);
+    const dialog = screen.getByRole('dialog');
+    assert.equal(within(dialog).getByRole('img').getAttribute('alt'), images[0].alt);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Next image' }));
+    assert.equal(within(dialog).getByRole('img').getAttribute('alt'), images[1].alt);
+    cleanup();
+    assert.equal(listeners.size, 0);
+  } finally {
+    dom.window.matchMedia = originalMatchMedia;
+  }
 });

@@ -6,17 +6,27 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>, dependency?
   useLayoutEffect(() => {
     const page = root.current;
     if (!page) return;
-    // Reset before measuring the new route, including pages without reveals.
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     gsap.registerPlugin(ScrollTrigger);
+    const resetScroll = () => {
+      ScrollTrigger.clearScrollMemory();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+    resetScroll();
     let disposed = false;
+    let initialRefresh = true;
     let frame = 0;
     let observer: IntersectionObserver | undefined;
     const refresh = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (disposed) return;
+        // Pin setup and reversion can restore the outgoing page's scroll.
+        // Finish the route reset after the first complete layout refresh.
+        const resetAfterRefresh = initialRefresh;
+        initialRefresh = false;
+        if (resetAfterRefresh) resetScroll();
         ScrollTrigger.refresh();
+        if (resetAfterRefresh) resetScroll();
         ScrollTrigger.update();
       });
     };
@@ -60,6 +70,14 @@ export function useScrollReveal(root: RefObject<HTMLElement | null>, dependency?
       cancelAnimationFrame(frame);
       page.removeEventListener('load', refresh, true);
       ctx.revert();
+      // Remove pins while their route still owns the DOM. Other components'
+      // later context cleanup is safe after these triggers have been killed.
+      ScrollTrigger.getAll().forEach(trigger => {
+        if ((trigger.trigger && page.contains(trigger.trigger)) || (trigger.pin && page.contains(trigger.pin))) {
+          trigger.kill(true);
+        }
+      });
+      ScrollTrigger.clearScrollMemory();
     };
   }, [root, dependency]);
 }

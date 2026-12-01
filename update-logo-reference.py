@@ -1,3 +1,0 @@
-﻿from pathlib import Path
-p=Path('nowhere.html');s=p.read_text(encoding='utf-8').replace('src="assets/images/logo.png" alt="Honesty Uniforms" class="brand__image"','src="assets/images/logo.png?v=9d48e314" alt="Honesty Uniforms" class="brand__image" width="2045" height="769"');p.write_text(s,encoding='utf-8')
-p=Path('check-local-images.mjs');s=p.read_text(encoding='utf-8').replace("assert.equal($('.brand__image').getAttribute('src'),'assets/images/logo.png');", "assert.equal($('.brand__image').getAttribute('src'),'assets/images/logo.png?v=9d48e314');").replace("decodeURI(img.getAttribute('src'))", "decodeURI(img.getAttribute('src').split('?')[0])");p.write_text(s,encoding='utf-8')
