@@ -50,7 +50,7 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
     setProductsOpen(false);
     if (location.pathname === '/') window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  return <motion.header initial={editorial || reduced ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }} className={`header ${editorial ? 'header-editorial glass-light' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
+  return <header className={`header ${editorial ? 'header-editorial glass-light' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="header-inner">
       <Link to="/" onClick={handleHomeClick} className="brand" aria-label="Honesty Uniforms Home"><img src={logo} width="2045" height="769" alt="Honesty Uniforms" /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
@@ -72,5 +72,5 @@ export function Header({ editorial = false }: { editorial?: boolean }) {
         <a href={content.contact.phoneHref} className="mobile-contact">{content.contact.phone}<ArrowUpRight size={18} /></a>
       </motion.div>
     </>}</AnimatePresence>, document.body)}
-  </motion.header>;
+  </header>;
 }

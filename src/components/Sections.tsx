@@ -50,18 +50,59 @@ const mobileValues = [
 const valueDescriptions = [mobileValues[0].description, mobileValues[2].description, mobileValues[1].description];
 
 function MobileValues() {
+  const root = useRef<HTMLDivElement>(null);
+  const hovering = useRef(false);
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotion();
   const layoutTransition = { duration: reduced ? 0 : .55, ease: [.22, 1, .36, 1] as const };
-  return <div className="values-mobile-accordion">
+  useEffect(() => {
+    const element = root.current;
+    if (!element || typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(max-width: 699px)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!media.matches || hovering.current) return;
+      const bounds = element.getBoundingClientRect();
+      if (!bounds.width) return;
+      // Use the section's stable top rather than expanding card positions so
+      // opening one card cannot accidentally skip ahead to the next card.
+      const entry = window.innerHeight * .7;
+      const step = Math.max(240, window.innerHeight * .5);
+      if (bounds.top > entry) {
+        setActive(null);
+        return;
+      }
+      const index = Math.min(mobileValues.length - 1, Math.floor((entry - bounds.top) / step));
+      setActive(index);
+    };
+    const schedule = () => {
+      if (!frame && media.matches) frame = requestAnimationFrame(update);
+    };
+    const change = () => {
+      if (media.matches) schedule();
+      else { cancelAnimationFrame(frame); frame = 0; setActive(null); }
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    media.addEventListener('change', change);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      media.removeEventListener('change', change);
+    };
+  }, []);
+  return <div ref={root} className="values-mobile-accordion">
     {mobileValues.map((value, index) => <motion.article
       layout="position"
       transition={{ layout: layoutTransition }}
       className={`values-mobile-item${active === index ? ' is-active' : ''}`}
       key={value.title}
       onClick={() => setActive(index)}
-      onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(index); }}
-      onPointerLeave={event => { if (event.pointerType === 'mouse') setActive(current => current === index ? null : current); }}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') { hovering.current = true; setActive(index); } }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') { hovering.current = false; setActive(current => current === index ? null : current); } }}
       onFocusCapture={() => setActive(index)}
       onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(current => current === index ? null : current); }}
     >

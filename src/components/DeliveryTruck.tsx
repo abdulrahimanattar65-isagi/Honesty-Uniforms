@@ -89,19 +89,27 @@ function DeliveryTruckScene() {
       // The footer mounts alongside Suspense's short loading placeholder.
       // Recalculate when the actual page, footer or responsive road changes size.
       let refreshFrame = 0;
+      let refreshTimer: ReturnType<typeof setTimeout> | undefined;
       const refresh = () => {
         cancelAnimationFrame(refreshFrame);
         refreshFrame = requestAnimationFrame(() => {
           journey.scrollTrigger?.refresh();
         });
       };
-      const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(refresh) : undefined;
+      const resize = () => {
+        // Accordion/layout animations resize main on every frame. Refreshing a
+        // scroll animation mid-transition repeatedly restores scroll positions.
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(refresh, 120);
+      };
+      const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : undefined;
       [document.getElementById('main-content'), document.querySelector('.site-footer'), element].forEach(target => {
         if (target) observer?.observe(target);
       });
       refresh();
       return () => {
         observer?.disconnect();
+        clearTimeout(refreshTimer);
         cancelAnimationFrame(refreshFrame);
         journey.scrollTrigger?.kill();
         journey.kill();

@@ -64,7 +64,7 @@ test('truck positions refresh when a lazy page grows after the footer has mounte
         if (observer.elements.has(view.container.querySelector('main')!)) observer.callback();
       });
     });
-    await act(() => new Promise(resolve => setTimeout(resolve, 40)));
+    await act(() => new Promise(resolve => setTimeout(resolve, 180)));
     assert.ok(journey().start > 2000, `truck must wait for the real page footer, got start ${journey().start}`);
     assert.equal(Number(gsap.getProperty(view.container.querySelector('.delivery-truck')!, 'x')), 0, 'layout changes do not drive the truck before scrolling');
     act(() => {
@@ -76,6 +76,29 @@ test('truck positions refresh when a lazy page grows after the footer has mounte
     view.unmount();
     scroll = 0;
   }
+});
+
+test('animated page resizing refreshes the footer only after layout settles', async () => {
+  pageHeight = 3000;
+  const view = render(<MemoryRouter><Page /></MemoryRouter>);
+  await act(() => new Promise(resolve => setTimeout(resolve, 300)));
+  const trigger = journey();
+  const originalRefresh = trigger.refresh;
+  let refreshes = 0;
+  trigger.refresh = (() => { refreshes++; }) as typeof trigger.refresh;
+  try {
+    for (let frame = 0; frame < 3; frame++) {
+      act(() => observers.forEach(observer => observer.callback()));
+      await act(() => new Promise(resolve => setTimeout(resolve, 40)));
+      assert.equal(refreshes, 0, 'scroll layout must not refresh during card expansion');
+    }
+    await act(() => new Promise(resolve => setTimeout(resolve, 180)));
+    assert.equal(refreshes, 1, 'all size changes are coalesced into one refresh');
+  } finally { trigger.refresh = originalRefresh; }
+  act(() => observers.forEach(observer => observer.callback()));
+  view.unmount();
+  await act(() => new Promise(resolve => setTimeout(resolve, 180)));
+  assert.equal(refreshes, 1, 'pending refresh is cancelled on navigation');
 });
 
 test('the logo stays visible when there is no scroll room or reduced motion is requested', async () => {

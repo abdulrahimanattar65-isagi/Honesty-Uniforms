@@ -10,14 +10,6 @@ const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
 export function HeroShowcase() {
   const root = useRef<HTMLElement>(null);
   const visible = useAnimationVisibility(root);
-  const [mobileLayout, setMobileLayout] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 959px)').matches);
-  useEffect(() => {
-    const media = window.matchMedia('(max-width: 959px)');
-    const update = () => setMobileLayout(media.matches);
-    update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
   const [active, setActive] = useState(6);
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
@@ -60,7 +52,7 @@ export function HeroShowcase() {
         </AnimatePresence>
       </div>
       <div className="campaign-options"><div className="campaign-category"><label htmlFor="campaign-category">SELECT CATEGORY</label><div className="campaign-select-wrap"><Shirt size={24} strokeWidth={1.4} aria-hidden="true" /><select id="campaign-category" value={product.slug} onChange={event => { let index = 0; heroProducts.forEach((p, i) => { if (p.slug === event.target.value) index = i; }); choose(index); }}>{uniqueCategories.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}</select><ChevronDown size={19} aria-hidden="true" /></div></div><div className="campaign-size"><p id="campaign-size-label">SELECT SIZE</p><div role="group" aria-labelledby="campaign-size-label">{sizes.map(size => <button key={size} aria-pressed={selectedSizes[active] === size} onClick={() => setSelectedSizes(previous => previous.map((value, i) => i === active ? size : value))}>{size}</button>)}</div></div></div>
-      {!mobileLayout && <button className="campaign-next-preview" onClick={() => choose(active + 1)} aria-label={`Next collection: ${nextProduct.name}`}><img src={nextProduct.hero} alt="" width="100" height="120" /><span><small>UP NEXT</small>{nextProduct.name}</span><ArrowRight size={16} aria-hidden="true" /></button>}
+      <button type="button" className="campaign-next-preview" onClick={() => choose(active + 1)} aria-label={`Next collection: ${nextProduct.name}`}><img src={nextProduct.hero} alt="" width="100" height="120" decoding="async" /><span><small>UP NEXT</small>{nextProduct.name}</span><ArrowRight size={16} aria-hidden="true" /></button>
     </div>
 
   </div></section>;
