@@ -70,6 +70,23 @@ test('mobile scrolling opens cards in sequence and reverses without changing des
   verify(-1);
   await scrollTo(400);
   verify(0);
+  // Small movements around a boundary must not repeatedly reverse a transition.
+  await scrollTo(145);
+  verify(0);
+  await scrollTo(138);
+  verify(0);
+  const initialHeight = window.innerHeight;
+  Object.defineProperty(window, 'innerHeight', { configurable: true, value: 1000 });
+  fireEvent.resize(window);
+  await scrollTo(138);
+  verify(0);
+  Object.defineProperty(window, 'innerHeight', { configurable: true, value: initialHeight });
+  await scrollTo(120);
+  verify(1);
+  await scrollTo(162);
+  verify(1);
+  await scrollTo(185);
+  verify(0);
   await scrollTo(0);
   verify(1);
   await scrollTo(-400);

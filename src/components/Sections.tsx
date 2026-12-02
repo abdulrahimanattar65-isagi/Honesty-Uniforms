@@ -53,13 +53,13 @@ function MobileValues() {
   const root = useRef<HTMLDivElement>(null);
   const hovering = useRef(false);
   const [active, setActive] = useState<number | null>(null);
-  const reduced = useReducedMotion();
-  const layoutTransition = { duration: reduced ? 0 : .55, ease: [.22, 1, .36, 1] as const };
   useEffect(() => {
     const element = root.current;
     if (!element || typeof window.matchMedia !== 'function') return;
     const media = window.matchMedia('(max-width: 699px)');
     let frame = 0;
+    let viewportHeight = window.innerHeight;
+    let viewportWidth = window.innerWidth;
     const update = () => {
       frame = 0;
       if (!media.matches || hovering.current) return;
@@ -67,14 +67,21 @@ function MobileValues() {
       if (!bounds.width) return;
       // Use the section's stable top rather than expanding card positions so
       // opening one card cannot accidentally skip ahead to the next card.
-      const entry = window.innerHeight * .7;
-      const step = Math.max(240, window.innerHeight * .5);
-      if (bounds.top > entry) {
+      const entry = viewportHeight * .7;
+      const step = Math.max(240, viewportHeight * .5);
+      const distance = entry - bounds.top;
+      if (distance < -24) {
         setActive(null);
         return;
       }
-      const index = Math.min(mobileValues.length - 1, Math.floor((entry - bounds.top) / step));
-      setActive(index);
+      const index = Math.max(0, Math.min(mobileValues.length - 1, Math.floor(distance / step)));
+      setActive(current => {
+        if (current !== null) {
+          if (index > current && distance < (current + 1) * step + 24) return current;
+          if (index < current && distance > current * step - 24) return current;
+        }
+        return index;
+      });
     };
     const schedule = () => {
       if (!frame && media.matches) frame = requestAnimationFrame(update);
@@ -83,21 +90,27 @@ function MobileValues() {
       if (media.matches) schedule();
       else { cancelAnimationFrame(frame); frame = 0; setActive(null); }
     };
+    const resize = () => {
+      // Browser address-bar expansion changes height while scrolling. Only a
+      // real width/orientation change should move the card activation points.
+      if (window.innerWidth === viewportWidth) return;
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+      schedule();
+    };
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', resize);
     media.addEventListener('change', change);
     schedule();
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', resize);
       media.removeEventListener('change', change);
     };
   }, []);
   return <div ref={root} className="values-mobile-accordion">
-    {mobileValues.map((value, index) => <motion.article
-      layout="position"
-      transition={{ layout: layoutTransition }}
+    {mobileValues.map((value, index) => <article
       className={`values-mobile-item${active === index ? ' is-active' : ''}`}
       key={value.title}
       onClick={() => setActive(index)}
@@ -106,9 +119,8 @@ function MobileValues() {
       onFocusCapture={() => setActive(index)}
       onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(current => current === index ? null : current); }}
     >
-      <motion.button
-        layout="position"
-        transition={{ layout: layoutTransition }}
+      <div className="values-mobile-head">
+      <button
         type="button"
         className="values-mobile-image"
         aria-label={value.title}
@@ -116,14 +128,13 @@ function MobileValues() {
         aria-controls={`mobile-value-description-${index}`}
       >
         <img src={value.image} alt={value.title} width="1254" height="1254" loading="lazy" decoding="async" />
-      </motion.button>
-      <div className="values-mobile-copy">
-        <motion.h3 layout="position" transition={{ layout: layoutTransition }}>{value.title}</motion.h3>
+      </button>
+        <h3>{value.title}</h3>
+      </div>
         <div className="values-mobile-details" id={`mobile-value-description-${index}`} aria-hidden={active !== index} inert={active !== index}>
           <div><p>{value.description}</p></div>
         </div>
-      </div>
-    </motion.article>)}
+    </article>)}
   </div>;
 }
 
