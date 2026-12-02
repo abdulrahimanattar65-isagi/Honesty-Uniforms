@@ -36,6 +36,16 @@ export default function MarqueeCards({ cards = sampleCards, showHeading = true }
       const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
       const rotations = [-6, 4, -3, 6, -5, 3, -4, 5];
       const tilt = items.map((item, index) => gsap.quickTo(item, 'rotation', { duration: .65, ease: 'power3.out' }));
+      let centers = [];
+      let travel = 0;
+      let stageWidth = 0;
+      const measure = () => {
+        travel = distance();
+        stageWidth = stage.clientWidth;
+        centers = items.map(item => item.offsetLeft + item.offsetWidth / 2);
+      };
+      measure();
+      const setProgress = gsap.quickSetter(progress, 'scaleX');
       gsap.set(items, { rotation: index => rotations[index % rotations.length], y: index => index % 2 ? 28 : -24 });
       gsap.set(progress, { scaleX: 0 });
       const tween = gsap.fromTo(track, { x: 0 }, {
@@ -43,15 +53,17 @@ export default function MarqueeCards({ cards = sampleCards, showHeading = true }
         scrollTrigger: {
           trigger: stage, start: () => `top ${document.querySelector('.header')?.getBoundingClientRect().height || 0}px`, end: () => `+=${distance()}`,
           pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
+          onRefreshInit: measure,
           onUpdate: self => {
-            const center = self.progress * distance() + stage.clientWidth / 2;
+            const center = self.progress * travel + stageWidth / 2;
             let nearest = 0;
             items.forEach((item, index) => {
-              if (Math.abs(item.offsetLeft + item.offsetWidth / 2 - center) < Math.abs(items[nearest].offsetLeft + items[nearest].offsetWidth / 2 - center)) nearest = index;
+              if (Math.abs(centers[index] - center) < Math.abs(centers[nearest] - center)) nearest = index;
               tilt[index](rotations[index % rotations.length] + gsap.utils.clamp(-7, 7, self.getVelocity() / 650));
             });
-            counter.textContent = String(nearest + 1).padStart(2, '0');
-            gsap.set(progress, { scaleX: self.progress });
+            const label = String(nearest + 1).padStart(2, '0');
+            if (counter.textContent !== label) counter.textContent = label;
+            setProgress(self.progress);
           },
           onScrubComplete: () => tilt.forEach((rotate, index) => rotate(rotations[index % rotations.length])),
         },

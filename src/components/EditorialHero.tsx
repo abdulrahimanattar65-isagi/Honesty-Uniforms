@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useAnimationVisibility } from '../hooks/useAnimationVisibility';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ChevronDown, Shirt } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -7,6 +8,8 @@ import './editorial-hero.css';
 
 const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
 export function HeroShowcase() {
+  const root = useRef<HTMLElement>(null);
+  const visible = useAnimationVisibility(root);
   const [mobileLayout, setMobileLayout] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 959px)').matches);
   useEffect(() => {
     const media = window.matchMedia('(max-width: 959px)');
@@ -19,6 +22,7 @@ export function HeroShowcase() {
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
   useEffect(() => {
+    if (!visible) return;
     // Fetch only the next slide, at low priority, after the current page paints.
     const timer = window.setTimeout(() => {
       const image = new Image();
@@ -27,21 +31,21 @@ export function HeroShowcase() {
       image.src = heroProducts[(active + 1) % heroProducts.length].hero;
     }, 1000);
     return () => window.clearTimeout(timer);
-  }, [active]);
+  }, [active, visible]);
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (paused || reducedMotion || !visible) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setActive(previous => (previous + 1) % heroProducts.length);
     }, 4500);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, active]);
+  }, [paused, reducedMotion, active, visible]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>(heroProducts.map(() => 'M'));
   const product = heroProducts[active];
   const nextProduct = heroProducts[(active + 1) % heroProducts.length];
   const categoryWord = product.name.replace(/ Uniforms$/, '').toUpperCase();
   const uniqueCategories = heroProducts.filter((p, i, all) => all.findIndex(item => item.slug === p.slug) === i);
   function choose(index: number) { setActive((index + heroProducts.length) % heroProducts.length); }
-  return <section className="campaign-hero" aria-labelledby="hero-title" onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}><div className="campaign-frame">
+  return <section ref={root} className="campaign-hero" aria-labelledby="hero-title" onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}><div className="campaign-frame">
     <div className="campaign-watermark" aria-hidden="true">{categoryWord}</div>
     
     <div className="campaign-body">

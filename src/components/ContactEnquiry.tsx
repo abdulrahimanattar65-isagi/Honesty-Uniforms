@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type InvalidEvent } from 'react';
-import { ArrowUpRight, Check, LoaderCircle } from 'lucide-react';
+import { ArrowUpRight, Check, LoaderCircle, Mail, MapPin, Phone } from 'lucide-react';
 import { categories, content, mapLink } from '../data/content';
 import './contact-enquiry.css';
 const PHONE_PATTERN = String.raw`\+?[0-9][0-9\s\(\)\-]{6,18}[0-9]`;
@@ -44,9 +44,9 @@ export function ContactEnquiry() {
         <h2 id="contact-heading">{c.heading}</h2>
         <p className="contact-scene-intro">Let us create uniforms that reflect your identity.<br />Send an enquiry, write an email or give us a call.</p>
         <div className="contact-scene-details">
-          <div className="contact-address"><h3>Address</h3><a href={mapLink} target="_blank" rel="noopener noreferrer">{c.address}</a></div>
-          <div><h3>Phone</h3><a href={c.phoneHref}>{c.phone}</a></div>
-          <div><h3>Email</h3><a href={`mailto:${c.email}`}>{c.email}</a></div>
+          <div className="contact-address"><h3><MapPin size={17} strokeWidth={1.7} aria-hidden="true" />Address</h3><a href={mapLink} target="_blank" rel="noopener noreferrer">{c.address}</a></div>
+          <div><h3><Phone size={17} strokeWidth={1.7} aria-hidden="true" />Phone</h3><a href={c.phoneHref}>{c.phone}</a></div>
+          <div><h3><Mail size={17} strokeWidth={1.7} aria-hidden="true" />Email</h3><a className="contact-email" href={`mailto:${c.email}`} aria-label={c.email}><span className="contact-email-local">{c.email.split('@')[0]}@</span><span className="contact-email-domain">{c.email.split('@')[1]}</span></a></div>
         </div>
       </div></div>
       <img className="contact-corner-image" src="/assets/images/contact-folded-polo-shirts-sewing-accessories.png" alt="Folded polo shirts with thread spools, pins and measuring tape" width="1748" height="900" loading="lazy" />

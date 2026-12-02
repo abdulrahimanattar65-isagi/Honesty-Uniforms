@@ -5,7 +5,7 @@ import './attention-detail.css';
 import './testimonial-collage.css';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Plus, Scissors, Shirt, Ruler, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Plus, Scissors, Shirt, Ruler, Sparkles, Phone, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -28,7 +28,64 @@ export function PromotionalSection() {
     </div>
   </section>;
 }
-const valueDescriptions = ['Quality fabrics. Carefully crafted.', 'Your timelines, our commitment.', 'Made for your team and identity.'];
+const mobileValues = [
+  {
+    title: 'Premium Quality Uniforms',
+    image: '/assets/images/values-quality-badge-mobile.png',
+    description: 'Crafted with high-quality fabrics and precision stitching, our uniforms offer superior comfort, durability and a professional appearance for everyday wear.',
+  },
+  {
+    title: 'Customized Uniform Solutions',
+    image: '/assets/images/values-customization-studio-mobile.png',
+    description: "From fabric selection and colours to personalized designs and branding, we create uniforms tailored to your organization's unique identity and requirements.",
+  },
+  {
+    title: 'Reliable & Timely Delivery',
+    image: '/assets/images/values-delivery-tracking-mobile.png',
+    description: 'We understand the importance of deadlines. Our streamlined production and delivery process ensures your uniforms reach you on time, without compromising on quality.',
+  },
+];
+
+// Desktop cards show delivery before customization.
+const valueDescriptions = [mobileValues[0].description, mobileValues[2].description, mobileValues[1].description];
+
+function MobileValues() {
+  const [active, setActive] = useState<number | null>(null);
+  const reduced = useReducedMotion();
+  const layoutTransition = { duration: reduced ? 0 : .55, ease: [.22, 1, .36, 1] as const };
+  return <div className="values-mobile-accordion">
+    {mobileValues.map((value, index) => <motion.article
+      layout="position"
+      transition={{ layout: layoutTransition }}
+      className={`values-mobile-item${active === index ? ' is-active' : ''}`}
+      key={value.title}
+      onClick={() => setActive(index)}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(index); }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') setActive(current => current === index ? null : current); }}
+      onFocusCapture={() => setActive(index)}
+      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(current => current === index ? null : current); }}
+    >
+      <motion.button
+        layout="position"
+        transition={{ layout: layoutTransition }}
+        type="button"
+        className="values-mobile-image"
+        aria-label={value.title}
+        aria-expanded={active === index}
+        aria-controls={`mobile-value-description-${index}`}
+      >
+        <img src={value.image} alt={value.title} width="1254" height="1254" loading="lazy" decoding="async" />
+      </motion.button>
+      <div className="values-mobile-copy">
+        <motion.h3 layout="position" transition={{ layout: layoutTransition }}>{value.title}</motion.h3>
+        <div className="values-mobile-details" id={`mobile-value-description-${index}`} aria-hidden={active !== index} inert={active !== index}>
+          <div><p>{value.description}</p></div>
+        </div>
+      </div>
+    </motion.article>)}
+  </div>;
+}
+
 export function ValuesSection() {
   const root = useRef<HTMLElement>(null);
   const sequence = useRef<gsap.core.Timeline | null>(null);
@@ -62,8 +119,8 @@ export function ValuesSection() {
     return () => media.revert();
   }, []);
   const photos = ['/assets/images/values-premium-quality.png', '/assets/images/values-on-time-delivery.png', '/assets/images/values-customized-solutions.png'];
-  const mobilePhotos = ['/assets/images/values-premium-quality-badge-mobile.png', '/assets/images/values-on-time-delivery-mobile.png', '/assets/images/values-customized-solutions-mobile.png'];
-  return <section ref={root} className="values-scroll-section section-space" aria-labelledby="values-scroll-heading"><div className="page-width"><div className="values-scroll-heading"><div><p className="eyebrow">{content.values.label}</p><h2 id="values-scroll-heading">{content.values.heading}</h2></div></div><div className="values-flip-scene" onFocusCapture={() => { sequence.current?.progress(1); if (root.current) { gsap.set(root.current.querySelectorAll('.values-flip-front'), { rotationY: 90 }); gsap.set(root.current.querySelectorAll('.values-flip-back'), { rotationX: 0, rotationY: 0, rotation: 0, visibility: 'visible' }); } }}>{content.values.titles.map((title, i) => <div className="values-flip-slot" key={title}><div className="values-flip-panel"><div className="values-flip-front" style={{ backgroundPosition: `${i * 50}% center` }} aria-hidden="true" /><article className="values-flip-back"><span className="values-row-index">( Value {String(i + 1).padStart(2, '0')} )</span><picture><source media="(max-width: 699px)" srcSet={mobilePhotos[i]} width="1254" height="1254" /><img src={photos[i]} alt={title} width="1774" height="887" loading="lazy" decoding="async" /></picture><h3>{title}</h3><div className="values-row-copy"><p>{valueDescriptions[i]}</p></div><Link className="values-row-plus" to="/contact" aria-label={`Enquire about ${title}`}><Plus size={20} strokeWidth={1.2} /></Link></article></div></div>)}</div></div></section>;
+
+  return <section ref={root} className="values-scroll-section section-space" aria-labelledby="values-scroll-heading"><div className="page-width"><div className="values-scroll-heading"><div><p className="eyebrow">{content.values.label}</p><h2 id="values-scroll-heading">{content.values.heading}</h2></div></div><MobileValues /><div className="values-flip-scene" onFocusCapture={() => { sequence.current?.progress(1); if (root.current) { gsap.set(root.current.querySelectorAll('.values-flip-front'), { rotationY: 90 }); gsap.set(root.current.querySelectorAll('.values-flip-back'), { rotationX: 0, rotationY: 0, rotation: 0, visibility: 'visible' }); } }}>{content.values.titles.map((title, i) => <div className="values-flip-slot" key={title}><div className="values-flip-panel"><div className="values-flip-front" style={{ backgroundPosition: `${i * 50}% center` }} aria-hidden="true" /><article className="values-flip-back"><span className="values-row-index">( Value {String(i + 1).padStart(2, '0')} )</span><picture><img src={photos[i]} alt={title} width="1774" height="887" loading="lazy" decoding="async" /></picture><h3>{title}</h3><div className="values-row-copy"><p>{valueDescriptions[i]}</p></div><Link className="values-row-plus" to="/contact" aria-label={`Enquire about ${title}`}><Plus size={20} strokeWidth={1.2} /></Link></article></div></div>)}</div></div></section>;
 }
 export function ManufacturingJourney() {
   const c = content.manufacturing;
@@ -82,9 +139,25 @@ export function Testimonials() {
   const reviews = c.reviews.filter((review, index, all) => all.findIndex(item => item.name.trim().toLowerCase() === review.name.trim().toLowerCase()) === index);
   if (mobile) reviews.sort((a, b) => b.text.length - a.text.length);
   const slider = useRef<HTMLDivElement>(null);
+  const [activeReview, setActiveReview] = useState(0);
+  const resumeAutoplayAt = useRef(0);
+  const reviewPosition = (index: number) => {
+    const element = slider.current;
+    if (!element) return 0;
+    return (element.children[index] as HTMLElement).offsetLeft - (element.children[0] as HTMLElement).offsetLeft;
+  };
+  const currentReview = () => {
+    const element = slider.current;
+    if (!element) return 0;
+    return reviews.reduce((nearest, _, index) => Math.abs(reviewPosition(index) - element.scrollLeft) < Math.abs(reviewPosition(nearest) - element.scrollLeft) ? index : nearest, 0);
+  };
+  const showReview = (index: number) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slider.current?.scrollTo({ left: reviewPosition(index), behavior: reduced ? 'instant' : 'smooth' });
+  };
   useEffect(() => {
     const element = slider.current;
-    if (!element || !('IntersectionObserver' in window)) return;
+    if (!element || mobile || !('IntersectionObserver' in window)) return;
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const notes = element.querySelectorAll<HTMLElement>('.testimonial-note');
     let observer: IntersectionObserver | undefined;
@@ -110,50 +183,42 @@ export function Testimonials() {
   }, [reviews.length, mobile]);
   useEffect(() => {
     const element = slider.current;
-    if (!element) return;
-    const media = window.matchMedia('(max-width: 599px) and (prefers-reduced-motion: no-preference)');
-    let frame = 0, previous = 0, paused = false, resumeAt = 0;
-    const distance = () => {
-      const first = element.children[0] as HTMLElement | undefined;
-      const duplicate = element.children[reviews.length] as HTMLElement | undefined;
-      return first && duplicate ? duplicate.offsetLeft - first.offsetLeft : 0;
-    };
-    const tick = (time: number) => {
-      const delta = previous ? Math.min(time - previous, 50) : 0;
-      previous = time;
-      const loop = distance();
-      if (!paused && time > resumeAt && loop > 0) {
-        element.scrollLeft += delta * .025;
-        if (element.scrollLeft >= loop) element.scrollLeft -= loop;
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    const update = () => {
-      cancelAnimationFrame(frame); previous = 0;
-      if (media.matches) { element.scrollLeft = 0; frame = requestAnimationFrame(tick); }
-      else element.scrollLeft = 0;
-    };
+    if (!element || !mobile) return;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+    let visible = false;
+    element.scrollLeft = 0;
+    setActiveReview(0);
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) resumeAutoplayAt.current = performance.now() + 6000;
+    }, { threshold: .5 }) : undefined;
+    observer?.observe(element);
+    const timer = window.setInterval(() => {
+      if (!visible || paused || document.hidden || media.matches || performance.now() < resumeAutoplayAt.current) return;
+      showReview((currentReview() + 1) % reviews.length);
+    }, 6000);
     const pause = () => { paused = true; };
-    const resume = () => { paused = false; resumeAt = performance.now() + 2000; };
-    element.addEventListener('pointerenter', pause);
-    element.addEventListener('pointerleave', resume);
+    const resume = () => { paused = false; resumeAutoplayAt.current = performance.now() + 6000; };
+    const enter = (event: PointerEvent) => { if (event.pointerType === 'mouse') pause(); };
+    const leave = (event: PointerEvent) => { if (event.pointerType === 'mouse') resume(); };
+    element.addEventListener('pointerenter', enter);
+    element.addEventListener('pointerleave', leave);
     element.addEventListener('pointerdown', pause);
     element.addEventListener('focusin', pause);
     element.addEventListener('focusout', resume);
     window.addEventListener('pointerup', resume);
     window.addEventListener('pointercancel', resume);
-    media.addEventListener('change', update);
-    update();
     return () => {
-      cancelAnimationFrame(frame);
-      element.removeEventListener('pointerenter', pause);
-      element.removeEventListener('pointerleave', resume);
+      window.clearInterval(timer);
+      observer?.disconnect();
+      element.removeEventListener('pointerenter', enter);
+      element.removeEventListener('pointerleave', leave);
       element.removeEventListener('pointerdown', pause);
       element.removeEventListener('focusin', pause);
       element.removeEventListener('focusout', resume);
       window.removeEventListener('pointerup', resume);
       window.removeEventListener('pointercancel', resume);
-      media.removeEventListener('change', update);
     };
   }, [reviews.length, mobile]);
   return <section className="testimonials testimonial-collage section-space" aria-labelledby="testimonials-heading">
@@ -169,8 +234,8 @@ export function Testimonials() {
         <div><p className="eyebrow">{c.label}</p><h2 id="testimonials-heading">{c.heading}</h2></div>
         <p>Uniforms made with care.<br />Relationships built on trust.</p>
       </div>
-      <div className="testimonial-collage-grid" ref={slider} tabIndex={0} role="region" aria-label="Customer testimonials">
-        {[...reviews, ...reviews].map((review, i) => <article className={`testimonial-note${i >= reviews.length ? ' testimonial-note-repeat' : ''} testimonial-note-${i % reviews.length % 6} testimonial-note-${review.text.length < 120 ? 'short' : review.text.length < 220 ? 'medium' : 'long'}`} key={`${review.name}-${i}`} aria-hidden={i >= reviews.length ? true : undefined} aria-label={`Testimonial from ${review.name}`}>
+      <div className="testimonial-collage-grid" ref={slider} tabIndex={0} role="region" aria-label="Customer testimonials" onScroll={() => { if (mobile) setActiveReview(currentReview()); }}>
+        {reviews.map((review, i) => <article className={`testimonial-note testimonial-note-${i % 6} testimonial-note-${review.text.length < 120 ? 'short' : review.text.length < 220 ? 'medium' : 'long'}`} key={review.name} aria-label={`Testimonial from ${review.name}`}>
           <blockquote><p>{review.text}</p></blockquote>
           <footer>
             <span className="testimonial-note-avatar" aria-hidden="true">{review.name.split(' ').filter(Boolean).map(word => word[0]).slice(0, 2).join('').toUpperCase()}</span>
@@ -179,6 +244,10 @@ export function Testimonials() {
           <span className="testimonial-note-stars" aria-hidden="true">★★★★★</span>
         </article>)}
       </div>
+      {mobile && <nav className="testimonial-dots" aria-label="Choose a testimonial">{reviews.map((review, index) => <button type="button" key={review.name} aria-label={`Show testimonial ${index + 1} from ${review.name}`} aria-current={activeReview === index ? 'true' : undefined} onClick={() => {
+        resumeAutoplayAt.current = performance.now() + 8000;
+        showReview(index);
+      }}><span aria-hidden="true" /></button>)}</nav>}
       <p className="testimonial-collage-caption"><span aria-hidden="true">✦</span> A few kind words from the people we make uniforms for.</p>
     </div>
   </section>;
@@ -194,5 +263,5 @@ export function LatestBlogs() {
 export function Footer() {
   const c = content.footer;
   const productOrder = [1, 6, 0, 2, 3, 4, 5, 7];
-  return <><DeliveryTruck /><footer className="site-footer"><div className="page-width footer-main"><div><h2>{c.quick}</h2><nav aria-label="Footer navigation">{navLinks.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav></div><div className={'footer-products'}><h2>{c.products}</h2><nav aria-label="Product categories">{productOrder.map(i => <Link key={categories[i].slug} to={`/products/${categories[i].slug}`}>{categories[i].name}</Link>)}</nav></div><div className="footer-contact"><div className="footer-location"><div className="footer-contact-details"><h2>{c.contact}</h2><a href={content.contact.phoneHref}>{content.contact.phone}</a><a href={`mailto:${content.contact.email}`}>{content.contact.email}</a><address><a href={mapLink} target="_blank" rel="noopener noreferrer">{content.contact.address}</a></address></div><div className="footer-map"><div className="footer-map-viewport"><a className="footer-map-cover" href={mapLink} target="_blank" rel="noopener noreferrer" aria-label="Open Honesty Uniforms location in Google Maps"><img src="/assets/images/global-pin-network-map.png" alt="World map with connected orange and navy location pins" width="1774" height="887" loading="lazy" decoding="async" /></a></div><a href={mapLink} target="_blank" rel="noopener noreferrer">Get directions<ArrowUpRight size={12} aria-hidden="true" /></a></div></div></div></div><div className="page-width footer-bottom"><span><strong>{c.copyright}</strong></span><span><strong>{c.credit}</strong> <a href={c.designerUrl} target="_blank" rel="noopener noreferrer"><strong>{c.designer}</strong></a></span></div></footer></>;
+  return <><DeliveryTruck /><footer className="site-footer"><div className="page-width footer-main"><div><h2>{c.quick}</h2><nav aria-label="Footer navigation">{navLinks.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav></div><div className={'footer-products'}><h2>{c.products}</h2><nav aria-label="Product categories">{productOrder.map(i => <Link key={categories[i].slug} to={`/products/${categories[i].slug}`}>{categories[i].name}</Link>)}</nav></div><div className="footer-contact"><div className="footer-location"><div className="footer-contact-details"><h2>{c.contact}</h2><a href={content.contact.phoneHref}><Phone size={16} strokeWidth={1.7} aria-hidden="true" /><span>{content.contact.phone}</span></a><a href={`mailto:${content.contact.email}`}><Mail size={16} strokeWidth={1.7} aria-hidden="true" /><span>{content.contact.email}</span></a><address><a href={mapLink} target="_blank" rel="noopener noreferrer"><MapPin size={16} strokeWidth={1.7} aria-hidden="true" /><span>{content.contact.address}</span></a></address></div><div className="footer-map"><div className="footer-map-viewport"><a className="footer-map-cover" href={mapLink} target="_blank" rel="noopener noreferrer" aria-label="Open Honesty Uniforms location in Google Maps"><img src="/assets/images/global-pin-network-map.png" alt="World map with connected orange and navy location pins" width="1774" height="887" loading="lazy" decoding="async" /></a></div><a href={mapLink} target="_blank" rel="noopener noreferrer">Get directions<ArrowUpRight size={12} aria-hidden="true" /></a></div></div></div></div><div className="page-width footer-bottom"><span><strong>{c.copyright}</strong></span><span><strong>{c.credit}</strong>{' '}<a href={c.designerUrl} target="_blank" rel="noopener noreferrer"><strong>{c.designer}</strong></a></span></div></footer></>;
 }

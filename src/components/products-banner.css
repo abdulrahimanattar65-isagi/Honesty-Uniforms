@@ -20,4 +20,5 @@
   .products-banner-illustration:not(.faq-banner-illustration){transform:none}
   .products-banner-illustration img{position:static;width:100%;height:auto}
   .contact-page .products-banner-copy h1{font-size:clamp(24px,8.2vw,53px);white-space:nowrap}
+  .contact-page .contact-banner-illustration{mix-blend-mode:multiply}
 }

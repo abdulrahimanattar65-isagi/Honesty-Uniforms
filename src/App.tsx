@@ -1,15 +1,10 @@
 import { ProductsBanner } from './components/ProductsBanner';
-import { BlogArticle } from './components/BlogArticle';
-import blogArticles from './data/blogArticles.json';
 import { ProductImageMarquee } from './components/ProductImageMarquee';
-import { GalleryExperience } from './components/GalleryExperience';
 import { HomeSplash } from './components/HomeSplash';
 import { NeedleCursor } from './components/NeedleCursor';
+import { NavigationScrollReset } from './components/NavigationScrollReset';
 import { AboutUs } from './components/AboutUs';
-import { HospitalUniforms } from './components/HospitalUniforms';
-import { SchoolUniforms } from './components/SchoolUniforms';
-import { CollegeUniforms } from './components/CollegeUniforms';
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Header } from './components/Header';
@@ -18,6 +13,20 @@ import { ContactEnquiry } from './components/ContactEnquiry';
 import { CollectionsShowcase, FAQAccordion, Footer, LatestBlogs, ManufacturingJourney, MissionVisionSection, PromotionalSection, Testimonials, ValuesSection } from './components/Sections';
 import { categories, content } from './data/content';
 import { useScrollReveal } from './hooks/useScrollReveal';
+
+const BlogArticle = lazy(() => import('./components/BlogArticle').then(module => ({ default: module.BlogArticle })));
+const GalleryExperience = lazy(() => import('./components/GalleryExperience').then(module => ({ default: module.GalleryExperience })));
+const HospitalUniforms = lazy(() => import('./components/HospitalUniforms').then(module => ({ default: module.HospitalUniforms })));
+const SchoolUniforms = lazy(() => import('./components/SchoolUniforms').then(module => ({ default: module.SchoolUniforms })));
+const CollegeUniforms = lazy(() => import('./components/CollegeUniforms').then(module => ({ default: module.CollegeUniforms })));
+
+function RoutePage({ pathname, children }: { pathname: string; children: ReactNode }) {
+  const root = useRef<HTMLElement>(null);
+  // Keep animation ownership with the keyed page. Its layout cleanup runs
+  // before React detaches the DOM, so pin reversion cannot restore stale layout.
+  useScrollReveal(root, pathname);
+  return <main ref={root} className={pathname === '/' ? undefined : 'inner-page-main'} id="main-content">{children}</main>;
+}
 
 function HomePage() {
   return <><HeroShowcase /><AboutUs home /><CollectionsShowcase /><PromotionalSection /><ValuesSection /><Testimonials /><ContactEnquiry /><LatestBlogs /></>;
@@ -119,13 +128,11 @@ function GalleryPreview() {
 export default function App() {
   const location = useLocation();
   const welcomeOnInitialVisit = useRef(location.pathname === '/');
-  const root = useRef<HTMLElement>(null);
-  useScrollReveal(root, location.pathname);
   useEffect(() => {
-    const name = location.pathname === '/' ? content.hero.heading : categories.find(c => location.pathname.endsWith(c.slug))?.name || blogArticles.find(article => location.pathname === `/blog/${article.slug}`)?.title || navName(location.pathname);
+    const name = location.pathname === '/' ? content.hero.heading : categories.find(c => location.pathname.endsWith(c.slug))?.name || content.blogs.items.find(article => location.pathname === new URL(article.url).pathname)?.title || navName(location.pathname);
     document.title = `${name} | Honesty Uniforms`;
   }, [location.pathname]);
-  return <>{welcomeOnInitialVisit.current && location.pathname === '/' && <HomeSplash />}<NeedleCursor /><div className="site-navigation"><Header editorial /></div><main key={location.pathname} ref={root} className={location.pathname === '/' ? undefined : 'inner-page-main'} id="main-content">{location.pathname !== '/' && location.pathname !== '/about' && location.pathname !== '/products' && location.pathname !== '/faqs' && location.pathname !== '/contact' && location.pathname !== '/gallery' && !location.pathname.startsWith('/blog/') && location.pathname !== '/blogs' && <div className={`page-title-banner${location.pathname === '/about' ? ' about-page-banner' : ''}${location.pathname.startsWith('/products/') ? ' product-category-banner' : ''}`}><img src={location.pathname.startsWith('/products/') ? '/assets/images/products-diagonal-woven-fabric-layers.png' : location.pathname === '/about' ? '/assets/images/about-us-about-bg.jpg' : '/assets/images/values-factory-floor.png'} alt="" width="1280" height="853" /><h1>{location.pathname === '/contact' ? 'Get in touch' : location.pathname === '/about' ? 'About Us' : categories.find(category => location.pathname === `/products/${category.slug}`)?.name || navName(location.pathname)}</h1></div>}<Routes>
+  return <><NavigationScrollReset />{welcomeOnInitialVisit.current && location.pathname === '/' && <HomeSplash />}<NeedleCursor /><div className="site-navigation"><Header editorial /></div><RoutePage key={location.pathname} pathname={location.pathname}>{location.pathname !== '/' && location.pathname !== '/about' && location.pathname !== '/products' && location.pathname !== '/faqs' && location.pathname !== '/contact' && location.pathname !== '/gallery' && !location.pathname.startsWith('/blog/') && location.pathname !== '/blogs' && <div className={`page-title-banner${location.pathname === '/about' ? ' about-page-banner' : ''}${location.pathname.startsWith('/products/') ? ' product-category-banner' : ''}`}><img src={location.pathname.startsWith('/products/') ? '/assets/images/products-diagonal-woven-fabric-layers.png' : location.pathname === '/about' ? '/assets/images/about-us-about-bg.jpg' : '/assets/images/values-factory-floor.png'} alt="" width="1280" height="853" /><h1>{location.pathname === '/contact' ? 'Get in touch' : location.pathname === '/about' ? 'About Us' : categories.find(category => location.pathname === `/products/${category.slug}`)?.name || navName(location.pathname)}</h1></div>}<Suspense fallback={<div className="page-width section-space" role="status">Loading page…</div>}><Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/about" element={<><AboutUs /><MissionVisionSection /><ManufacturingJourney /></>} />
     <Route path="/products" element={<><ProductsBanner /><CollectionsShowcase /></>} />
@@ -136,6 +143,6 @@ export default function App() {
     <Route path="/blog/:slug" element={<BlogArticle />} />
     <Route path="/contact" element={<div className="contact-page"><ProductsBanner title="Contact Us" illustration="/assets/images/contact-support-illustration.png" illustrationAlt="Customer support illustration with an envelope, phone, headset and location pin" /><ContactEnquiry /></div>} />
     <Route path="*" element={<section className="route-preview section-space page-width"><h2>Home</h2><Link className="text-link" to="/">Home<ArrowUpRight size={18} /></Link></section>} />
-  </Routes></main><Footer /></>;
+  </Routes></Suspense></RoutePage><Footer /></>;
 }
 function navName(path: string) { return ({ '/about': 'About', '/products': 'Products', '/gallery': 'Gallery', '/blogs': 'Blogs', '/faqs': 'FAQs', '/contact': 'Contact Us' } as Record<string, string>)[path] || 'Honesty Uniforms'; }
