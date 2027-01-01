@@ -1,0 +1,16 @@
+.tools/
+reference/
+__pycache__/
+node_modules/
+dist/
+*.tsbuildinfo
+.env.local
+# Ignore build files
+honesty-uniform-dist.zip
+
+# Ignore build output
+dist/
+honesty-uniform-dist.zip
+dist/
+node_modules/
+.env

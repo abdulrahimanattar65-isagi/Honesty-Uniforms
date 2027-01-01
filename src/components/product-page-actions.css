@@ -1,0 +1,5 @@
+.product-page-actions{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:28px;border-bottom:1px solid var(--line)}
+.product-page-cta-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.product-whatsapp-button{border:1px solid var(--navy);color:var(--navy)}
+.product-whatsapp-button:hover{background:var(--off-white)}
+@media(max-width:699px){.product-page-actions{flex-direction:column;align-items:flex-start;gap:16px;padding-block:20px}.product-page-cta-buttons{width:100%}.product-page-cta-buttons .button{gap:16px}}

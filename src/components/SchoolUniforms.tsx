@@ -1,0 +1,35 @@
+import { ProductImageMarquee } from './ProductImageMarquee';
+import { FittedProductImage } from './FittedProductImage';
+import { SectionCTA } from './SectionCTA';
+import { ArrowUpRight } from 'lucide-react';
+import { content } from '../data/content';
+const paragraphs = ["Honesty Uniforms Pvt. Ltd. is a trusted school uniform manufacturer in Hubli, North Karnataka, India, specializing in high-quality uniforms for schools and educational institutions. We manufacture a wide range of school uniforms including shirts, trousers, skirts, pinafores, blazers, sweaters, sports uniforms, and activity uniforms designed for comfort, durability, and a professional appearance. Our uniforms are made for students, teachers, administrative staff, security guards, support staff, and other school personnel, ensuring that every member of the school community has a uniform suited to their role and daily responsibilities.", "At Honesty Uniforms, we understand that each group within a school requires a different uniform design, fabric, and style. Therefore, we manufacture customized uniforms with different patterns, colors, and designs for students, teachers, staff members, security teams, and other employees while maintaining the school's overall identity. Based in Hubli, we serve major customers across North Karnataka, Goa, Maharashtra, Andhra Pradesh, and Tamil Nadu, while also supplying school uniforms across Pan India and to international clients, with sizes available for children, teenagers, and adults to ensure a comfortable fit for everyone."];
+const collection = [{"title": "Shirt and Trousers", "text": "A classic school uniform combination made with quality fabric and neat stitching for a smart and comfortable look.", "image": "/assets/images/school-shirt-trousers-boy.png"}, {"title": "Shirt and Skirt", "text": "Well-tailored shirt and skirt sets designed to provide comfort, proper fit, and a neat school appearance.", "image": "/assets/images/school-shirt-skirt-girl.png"}, {"title": "Hoodies", "text": "Comfortable and durable school hoodies designed for warmth, style, and everyday student wear, with customization options for school logo and colors.", "image": "/assets/images/school-hoodies-3.png"}, {"title": "Sweaters", "text": "Warm and comfortable sweaters designed to keep students comfortable during colder seasons.", "image": "/assets/images/school-s1.png"}, {"title": "Sports Wear", "text": "Lightweight and comfortable sports uniforms designed for physical activities, allowing students to move freely and stay active.", "image": "/assets/images/school-sports-matching-uniforms.png"}];
+const schoolPhotoDescriptions = ['Light blue school shirt with tie and dark shorts', 'Cream school shirt with brown pleated skirt', 'Grey and red sports shirts with navy track pants', 'Navy and lime school pinafore', 'Navy waistcoat with lime shirt and matching shorts', 'Coordinated blue school uniforms for students', 'Striped shirts with maroon school uniforms', 'Students wearing peach checked shirts with brown waistcoats, skirts and trousers', 'Matching burgundy checked school uniforms', 'Students wearing red checked shirts with navy waistcoats, skirts and trousers', 'Grey school pinafore with white blouse'];
+const hoodiePhotoDescriptions = ['Navy zip-up school hoodie with hood up, side view', 'Burgundy zip-up school hoodie, front view', 'Navy zip-up school hoodie, front view', 'Navy school hoodie with hood up, back view', 'Navy zip-up school hoodie with hood up, front view'];
+const sweaterPhotoFiles = ['s1.png', 'S2.png', 'S3.png', 'S4.png', 'S5.png', 'S6.png', 'S7.png', 'S8.png', 's9.png', 'S10.png', 'S11.png'];
+const additionalSchoolPhotos = [
+  { src: '/assets/images/school-featured-shirt-trousers.png', alt: 'Student wearing a grey shirt with navy striped school trousers', width: 1066, height: 1600 },
+  { src: '/assets/images/school-featured-sports-group.png', alt: 'Students wearing matching white and red sports shirts with navy bottoms', width: 1600, height: 1066 },
+  { src: '/assets/images/school-featured-checked-uniforms.png', alt: 'Two students wearing coordinated grey checked school uniforms', width: 1600, height: 2400 },
+];
+const galleries = [{"slug": "school-uniforms", "title": "SCHOOL UNIFORMS", "count": 11}, {"slug": "hoodies", "title": "HOODIES", "count": 5}, {"slug": "sweaters", "title": "SWEATERS", "count": 11}];
+
+export function SchoolUniforms() {
+  const phone = content.contact.phone.replace(/\D/g, '');
+  const whatsapp = `https://wa.me/${phone}?text=${encodeURIComponent('Hello, I would like to enquire about school uniforms.')}`;
+  return <div className="school-detail">
+    <section className="school-introduction page-width section-space"><div className="school-intro-photo" data-mask="bottom"><img src="/assets/images/school-school-uniforms-1.png" alt="Students wearing blue shirts with coordinated school uniforms" width="1159" height="1312" /></div><div><p className="eyebrow" data-reveal>School Uniforms</p><h2 data-reveal>School Uniforms: Designed for Comfort and Discipline</h2>{paragraphs.map(text => <p className="body-copy" data-reveal key={text.slice(0, 30)}>{text}</p>)}</div></section>
+    <section className="school-promotion"><div className="page-width"><h2 data-reveal>CRAFTED FOR YOUNG ACHIEVERS</h2><p data-reveal>Where comfort meets quality</p><a className="button button-orange" href={whatsapp} target="_blank" rel="noopener noreferrer">Connect on WhatsApp<ArrowUpRight size={18} aria-hidden="true" /></a></div></section>
+    <section className="school-collection page-width"><p className="eyebrow" data-reveal>OUR PRODUCTS</p><h2 className="school-products-heading" data-reveal>Designed for School Days</h2><div className="school-collection-grid">{collection.map(item => <article key={item.title} data-reveal><div className="product-card-image"><FittedProductImage src={item.image} alt={item.title} /></div><h2>{item.title}</h2><p className="body-copy">{item.text}</p></article>)}</div></section>
+    {galleries.map(group => {
+      const images = Array.from({ length: group.count }, (_, i) => ({ src: group.slug === 'sweaters' ? `/assets/images/school-${sweaterPhotoFiles[i]}` : `/assets/images/school-${group.slug}-${i + 1}.png`, alt: group.slug === 'school-uniforms' ? schoolPhotoDescriptions[i] : group.slug === 'hoodies' ? hoodiePhotoDescriptions[i] : `School uniform sweater design ${i + 1}` }));
+      if (group.slug === 'school-uniforms') images.push(...additionalSchoolPhotos);
+      return <section className="school-gallery page-width section-space" key={group.slug} aria-labelledby={`${group.slug}-gallery-heading`}>
+        <div className="school-gallery-heading" data-reveal><h2 id={`${group.slug}-gallery-heading`}>{group.title}</h2><span>{images.length} PHOTOS</span></div>
+        <ProductImageMarquee label={`${group.title} gallery`} images={images} />
+      </section>;
+    })}
+    <SectionCTA heading="Create a uniform your school can be proud of." description="Tell us about your school’s colours, sizes and uniform requirements." label="Enquire about school uniforms" />
+  </div>;
+}

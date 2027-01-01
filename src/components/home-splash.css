@@ -1,0 +1,5 @@
+.home-splash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#fff;opacity:1;transition:opacity 1.6s cubic-bezier(.45,0,.55,1);isolation:isolate;will-change:opacity}
+.home-splash.is-leaving{opacity:0;pointer-events:none}
+.home-splash-logo{display:block;width:min(420px,68vw);height:auto;object-fit:contain;animation:home-logo-in .75s ease-in-out both}
+@keyframes home-logo-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.home-splash{transition:none}.home-splash-logo{animation:none}}

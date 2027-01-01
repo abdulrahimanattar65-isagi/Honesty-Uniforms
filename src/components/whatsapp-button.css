@@ -1,0 +1,14 @@
+.whatsapp-float{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:90;display:grid;place-items:center;width:58px;height:58px;border:2px solid #fff;border-radius:50%;background:#128c4a;color:#fff;box-shadow:0 5px 20px #0003;text-decoration:none;transition:background .2s,transform .2s}
+.call-float{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(98px + env(safe-area-inset-bottom));z-index:90;display:grid;place-items:center;width:58px;height:58px;border:2px solid #fff;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 5px 20px #0003;text-decoration:none;transition:background .2s,transform .2s}
+.call-float:hover{background:#ff7900;transform:translateY(-2px)}
+.call-float:focus-visible{outline:3px solid var(--navy);outline-offset:4px;animation-play-state:paused}
+.whatsapp-float,.call-float{animation:whatsapp-float 1.2s ease-in-out infinite}
+@keyframes whatsapp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.whatsapp-float:focus-visible{background:#0e743d;animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.whatsapp-float:hover{background:#0e743d;animation-play-state:paused}.call-float:hover{animation-play-state:paused}}
+@media(hover:none){.whatsapp-float{animation-play-state:running}}
+.whatsapp-float:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+@media(max-width:599px){.whatsapp-float{right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px}}
+@media(max-width:599px){.call-float{right:max(16px,env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.call-float{animation:none;transition:none}.call-float:hover{transform:none}}
